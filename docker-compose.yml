@@ -1,6 +1,8 @@
 services:
   calculo:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.calculo
     container_name: ranking-mandatos-calculo
     environment:
       MODO: ${MODO:-offline}

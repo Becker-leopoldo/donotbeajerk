@@ -1,7 +1,8 @@
-__pycache__/
+**/__pycache__/
+**/node_modules/
+app/dist/
 saida/
 dados_brutos/
-publico/
-app/
-web/
 *.zip
+*.png
+.git/

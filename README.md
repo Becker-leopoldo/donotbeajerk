@@ -31,6 +31,10 @@ Abre em http://127.0.0.1:8170. São dois serviços:
 - `web` (nginx sem root, só leitura): serve o PWA montado de `app/` e, de `saida/`, só o
   `dados.json`, os três CSVs, o relatório e o `ranking_mandatos.py` para baixar.
 
+Para hospedar (Render ou outro serviço que monta um Dockerfile), o `Dockerfile` da raiz
+faz tudo numa imagem só: roda os testes e o cálculo offline no build, monta o PWA e serve
+com nginx na porta da variável `PORT` (padrão 8080). Se um teste falhar, o build falha.
+
 O app (Vue 3 + TypeScript + Tailwind, em `app/`) segue `REVISAO_UX.md`: faixas em vez de fila,
 ordem de data, nota em palavras, "Teste você" com a conta feita no aparelho,
 passo a passo ("Como funciona?") e instalação no celular. O service worker guarda só o casco
