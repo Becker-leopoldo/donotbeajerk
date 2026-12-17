@@ -29,7 +29,8 @@ describe('formato pt-BR', () => {
         expect(faixaDaNota(0.5)).toBe('acima');
         expect(notaEmPalavras(-0.5)).toBe('abaixo da média do período');
         expect(simbolo(0.1)).toBe('●');
-        expect(simbolo(-1)).toBe('▼');
+        expect(simbolo(-0.5)).toBe('▼');
+        expect(simbolo(-1)).toBe('▼▼'); // bem abaixo: símbolo dobrado, igual ao quadro do Início
         expect(simbolo(null)).toBe('–');
     });
 });

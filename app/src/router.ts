@@ -17,6 +17,7 @@ export const router = createRouter({
         { path: '/indicadores/:id', name: 'indicador', component: () => import('./views/IndicadorDetalheView.vue'), props: true, meta: { titulo: 'Número' } },
         { path: '/teste', name: 'teste', component: () => import('./views/TesteVoceView.vue'), meta: { titulo: 'Teste você' } },
         { path: '/visoes', name: 'visoes', component: () => import('./views/VisoesView.vue'), meta: { titulo: 'Direita e esquerda' } },
+        { path: '/mais', name: 'mais', component: () => import('./views/MaisView.vue'), meta: { titulo: 'Mais' } },
         { path: '/como-foi-feito', name: 'como', component: () => import('./views/ComoFoiFeitoView.vue'), meta: { titulo: 'Como foi feito' } },
         { path: '/:resto(.*)*', name: 'nao-encontrado', component: () => import('./views/NaoEncontradoView.vue'), meta: { titulo: 'Página não encontrada' } },
     ],

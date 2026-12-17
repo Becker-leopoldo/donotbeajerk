@@ -9,18 +9,21 @@ import { RouterLink } from 'vue-router';
 export interface Aba {
     para: string;
     rotulo: string;
-    /** Rótulo da barra do celular, quando o completo não cabe (6 abas em 320 px). */
+    /** Rótulo da barra do celular, quando o completo não cabe (abas longas em 320 px). */
     curto?: string;
     icone: Component;
     /** O que conta como "estar nesta aba" (as fichas de mandato ficam na aba Mandatos). */
     prefixo: string;
+    /** Outras páginas que também contam como esta aba (as páginas reunidas em "Mais"). */
+    outros?: string[];
     tutorial?: string;
 }
 
 defineProps<{ abas: Aba[]; atual: string }>();
 
 function ativa(atual: string, aba: Aba): boolean {
-    return aba.prefixo === '/' ? atual === '/' : atual.startsWith(aba.prefixo);
+    if (aba.prefixo === '/') return atual === '/';
+    return [aba.prefixo, ...(aba.outros ?? [])].some((p) => atual.startsWith(p));
 }
 </script>
 

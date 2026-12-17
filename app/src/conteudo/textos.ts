@@ -7,34 +7,36 @@ export type Selo = 'escolha' | 'fragil' | 'pesquisa' | 'dividida';
 
 export interface TextoPilar {
     nome: string;
+    /** Nome do quadro do Início (até 24 letras). Diz o que conta a favor: "acima" em "Queda dos homicídios" é cair mais. */
+    curto: string;
     frase: string;
     selos: Selo[];
 }
 
 /** O nome diz o que SOBE quando a nota sobe. */
 export const PILARES: Record<string, TextoPilar> = {
-    crescimento: { nome: 'Crescimento da economia', frase: 'Nota alta: a renda por pessoa cresceu mais que a média do período.', selos: [] },
-    inflacao: { nome: 'Inflação perto da meta', frase: 'Nota alta: a inflação ficou mais perto da meta oficial.', selos: [] },
-    fiscal: { nome: 'Contas do governo', frase: 'Nota alta: a dívida subiu menos (ou caiu) e sobrou mais dinheiro no caixa.', selos: [] },
-    emprego: { nome: 'Emprego', frase: 'Nota alta: o desemprego caiu mais (ou subiu menos).', selos: ['pesquisa'] },
-    social: { nome: 'Pobreza e desigualdade em queda', frase: 'Nota alta: a pobreza e a desigualdade caíram mais.', selos: [] },
+    crescimento: { nome: 'Crescimento da economia', curto: 'Economia', frase: 'Nota alta: a renda por pessoa cresceu mais que a média do período.', selos: [] },
+    inflacao: { nome: 'Inflação perto da meta', curto: 'Inflação na meta', frase: 'Nota alta: a inflação ficou mais perto da meta oficial.', selos: [] },
+    fiscal: { nome: 'Contas do governo', curto: 'Contas em ordem', frase: 'Nota alta: a dívida subiu menos (ou caiu) e sobrou mais dinheiro no caixa.', selos: [] },
+    emprego: { nome: 'Emprego', curto: 'Emprego', frase: 'Nota alta: o desemprego caiu mais (ou subiu menos).', selos: ['pesquisa'] },
+    social: { nome: 'Pobreza e desigualdade em queda', curto: 'Queda da pobreza', frase: 'Nota alta: a pobreza e a desigualdade caíram mais.', selos: [] },
     estado: {
-        nome: 'Peso e eficiência do Estado',
+        nome: 'Peso e eficiência do Estado', curto: 'Estado leve e eficiente',
         frase: 'Nota alta: impostos e gasto federal subiram menos, e produtividade e investimento foram maiores.',
         selos: ['escolha'],
     },
     corrupcao: {
-        nome: 'Percepção de controle da corrupção',
+        nome: 'Percepção de controle da corrupção', curto: 'Controle da corrupção',
         frase: 'Nota alta: a percepção sobre o controle da corrupção melhorou mais.',
         selos: ['fragil'],
     },
     saude_educacao: {
-        nome: 'Gasto público em saúde e educação',
+        nome: 'Gasto público em saúde e educação', curto: 'Gasto saúde e educação',
         frase: 'Nota alta: o gasto por pessoa nessas áreas cresceu mais.',
         selos: ['escolha'],
     },
-    poder_compra: { nome: 'Salário mínimo', frase: 'Nota alta: o salário mínimo cresceu mais acima da inflação.', selos: ['escolha'] },
-    seguranca: { nome: 'Segurança: homicídios em queda', frase: 'Nota alta: a taxa de homicídios caiu mais (ou subiu menos).', selos: ['dividida'] },
+    poder_compra: { nome: 'Salário mínimo', curto: 'Salário mínimo', frase: 'Nota alta: o salário mínimo cresceu mais acima da inflação.', selos: ['escolha'] },
+    seguranca: { nome: 'Segurança: homicídios em queda', curto: 'Queda dos homicídios', frase: 'Nota alta: a taxa de homicídios caiu mais (ou subiu menos).', selos: ['dividida'] },
 };
 
 export interface TextoIndicador {
@@ -432,3 +434,24 @@ export function selosDoTema(tema: string, indicadores: string[]): SeloComExtra[]
     const ordem: Selo[] = ['escolha', 'fragil', 'dividida', 'pesquisa'];
     return out.sort((a, b) => ordem.indexOf(a.selo) - ordem.indexOf(b.selo));
 }
+
+/**
+ * O que quer dizer cada lado do zero no gráfico "Por mandato" de cada número (para ler sem legenda).
+ * Fica de fora o que não é variação: a distância até a meta e o investimento (nível médio).
+ */
+export const LADOS_DO_NUMERO: Record<string, { neg: string; pos: string }> = {
+    pib_pc: { neg: 'encolheu', pos: 'cresceu' },
+    divida_bruta: { neg: 'caiu', pos: 'subiu' },
+    primario: { neg: 'faltou', pos: 'sobrou' },
+    desemprego: { neg: 'caiu', pos: 'subiu' },
+    pobreza: { neg: 'caiu', pos: 'subiu' },
+    gini: { neg: 'caiu', pos: 'subiu' },
+    corrupcao: { neg: 'piorou', pos: 'melhorou' },
+    carga: { neg: 'caiu', pos: 'subiu' },
+    despesa: { neg: 'caiu', pos: 'subiu' },
+    produtividade: { neg: 'caiu', pos: 'subiu' },
+    gasto_educacao: { neg: 'caiu', pos: 'subiu' },
+    gasto_saude: { neg: 'caiu', pos: 'subiu' },
+    salario_minimo: { neg: 'perdeu da inflação', pos: 'ganhou da inflação' },
+    homicidios: { neg: 'caiu', pos: 'subiu' },
+};

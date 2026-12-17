@@ -6,6 +6,7 @@
  */
 import { computed, ref, useId } from 'vue';
 import type { Faixa } from '@/lib/formato';
+import { leitura } from '@/lib/modo';
 
 export interface ItemBarra {
     chave: string;
@@ -29,7 +30,17 @@ const props = defineProps<{
     /** Domínio simétrico em volta do zero (notas). */
     simetrico?: boolean;
     cabecalhoValor?: string;
+    /** O que quer dizer cada lado do zero ("caiu" / "subiu"). Nas notas (simétrico) já vem preenchido. */
+    lados?: { neg: string; pos: string };
 }>();
+
+const ladosEfetivos = computed(() => props.lados ?? (props.simetrico ? { neg: 'abaixo da média', pos: 'acima da média' } : undefined));
+const temNeg = computed(() => props.itens.some((i) => i.valor != null && i.valor < 0));
+const temPos = computed(() => props.itens.some((i) => i.valor != null && i.valor > 0));
+
+// No Simples, uma linha só: o zero, de onde a barra parte. A linha da média, junto, fazia barra de
+// "caiu" parecer "subiu" (revisão de UX de 12/2026); ela fica no Analista.
+const mostraReferencia = computed(() => !!props.referencia && leitura.modo === 'analista');
 
 const emTabela = ref(false);
 const idTabela = useId();
@@ -73,7 +84,8 @@ const COR: Record<Faixa, string> = {
         <div v-if="!emTabela" role="img" :aria-label="titulo + ': ' + itens.map((i) => `${i.rotulo} ${i.falado ?? i.texto}`).join('; ')">
             <div class="relative">
                 <div
-                    v-if="referencia"
+                    v-if="referencia && mostraReferencia"
+                    data-referencia
                     class="pointer-events-none absolute inset-y-0 z-10 border-l border-dashed border-texto"
                     :style="{ left: `calc(8.5rem + (100% - 8rem - 5.5rem - 1rem) * ${pct(referencia.valor) / 100})` }"
                     aria-hidden="true"
@@ -86,7 +98,11 @@ const COR: Record<Faixa, string> = {
                         </div>
                     </div>
                     <div class="relative h-6" aria-hidden="true">
-                        <div class="absolute inset-y-0 border-l" :style="{ left: `${zero}%`, borderColor: 'var(--eixo)' }"></div>
+                        <div
+                            class="absolute -inset-y-1.5 border-l"
+                            :class="mostraReferencia ? '' : 'border-l-2 border-texto'"
+                            :style="{ left: `${zero}%`, borderColor: mostraReferencia ? 'var(--eixo)' : undefined }"
+                        ></div>
                         <div
                             v-if="item.valor != null"
                             class="absolute inset-y-0.5 rounded-sm border border-borda-dado"
@@ -97,7 +113,15 @@ const COR: Record<Faixa, string> = {
                     <div class="text-right text-sm font-medium tabular-nums" aria-hidden="true">{{ item.texto }}</div>
                 </div>
             </div>
-            <p v-if="referencia" class="mt-1 text-xs text-suave">
+            <div v-if="ladosEfetivos" class="grid grid-cols-[8rem_1fr_5.5rem] gap-x-2 text-xs text-suave" data-lados aria-hidden="true">
+                <span></span>
+                <div class="relative h-4">
+                    <span v-if="temNeg" class="absolute top-0 whitespace-nowrap" :style="{ right: `${100 - zero}%` }">← {{ ladosEfetivos.neg }}&nbsp;</span>
+                    <span v-if="temPos" class="absolute top-0 whitespace-nowrap" :style="{ left: `${zero}%` }">&nbsp;{{ ladosEfetivos.pos }} →</span>
+                </div>
+                <span></span>
+            </div>
+            <p v-if="mostraReferencia && referencia" class="mt-1 text-xs text-suave">
                 <span aria-hidden="true">┆</span> Linha tracejada: {{ referencia.rotulo }}
             </p>
         </div>

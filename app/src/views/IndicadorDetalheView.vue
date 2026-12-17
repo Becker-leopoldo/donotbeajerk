@@ -13,7 +13,7 @@ import GraficoAnoAno from '@/components/painel/GraficoAnoAno.vue';
 import SeloIndicador from '@/components/painel/SeloIndicador.vue';
 import { estado } from '@/lib/dados';
 import { comSinal, linkSeguro, mesAno } from '@/lib/formato';
-import { INDICADORES, PILARES } from '@/conteudo/textos';
+import { INDICADORES, LADOS_DO_NUMERO, PILARES } from '@/conteudo/textos';
 import { barrasDeValor, mediaDoIndicador, notasDoIndicador, valorExibido } from '@/lib/vistas';
 import ContaExplicada from '@/components/painel/ContaExplicada.vue';
 import BaseDoNumero from '@/components/painel/BaseDoNumero.vue';
@@ -111,6 +111,10 @@ function ate(v: string | null): string {
 
             <section v-if="vista === 'mandato'" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-por-mandato">
                 <h2 id="titulo-por-mandato" class="font-semibold">Por mandato</h2>
+                <p class="mb-1 text-sm">
+                    <strong class="font-semibold">Como ler:</strong> o tamanho da barra é o número de cada mandato. A cor compara com a média dos
+                    7, pelo critério deste número: azul, acima da média; laranja, abaixo; cinza, na média.
+                </p>
                 <p class="mb-3 text-sm text-suave">
                     Unidade: {{ t.unidade }}<template v-if="leitura.modo === 'simples'"> Em "De onde vem cada número", logo abaixo, cada valor é explicado em palavras.</template>
                 </p>
@@ -119,8 +123,8 @@ function ate(v: string | null): string {
                     :itens="barrasDeValor(dados, ind)"
                     :referencia="{ valor: mediaDoIndicador(dados, ind), rotulo: leitura.modo === 'simples' ? 'média dos 7 mandatos' : `média do período (${comSinal(mediaDoIndicador(dados, ind), t.casas)})` }"
                     cabecalho-valor="Valor"
+                    :lados="LADOS_DO_NUMERO[ind.id]"
                 />
-                <p class="mt-2 text-sm text-suave">Azul: acima da média do período, pelo critério deste número. Laranja: abaixo. Cinza: perto da média. Quanto mais forte a cor, mais longe da média.</p>
             </section>
 
             <section v-else class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-ano-a-ano">
@@ -173,6 +177,9 @@ function ate(v: string | null): string {
                         <span v-else>{{ f.descricao }} (valor digitado de publicação oficial)</span>
                     </li>
                 </ul>
+                <p v-if="t.exibir" class="mt-1" data-sinal-invertido>
+                    A fonte conta o que faltou como número positivo; aqui o sinal foi invertido para ler mais fácil: positivo quer dizer que sobrou.
+                </p>
                 <p class="mt-1 text-suave">Dados até {{ ate(ind.dados_ate) }}.</p>
                 <RouterLink to="/como-foi-feito" class="mt-1 inline-flex min-h-11 items-center font-medium underline underline-offset-2">
                     Como foi calculado

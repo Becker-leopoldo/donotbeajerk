@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { BookOpen, CalendarRange, CircleHelp, Compass, House, LayoutGrid, SlidersHorizontal } from '@lucide/vue';
+import { CircleHelp } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
 import UpIrPara from '@/components/up/UpIrPara.vue';
-import UpTabBar, { type Aba } from '@/components/up/UpTabBar.vue';
+import UpTabBar from '@/components/up/UpTabBar.vue';
+import { ABAS } from '@/conteudo/abas';
 import UpInstalarApp from '@/components/up/UpInstalarApp.vue';
 import UpBottomSheet from '@/components/up/UpBottomSheet.vue';
 import UpAlternarModo from '@/components/up/UpAlternarModo.vue';
@@ -28,14 +29,7 @@ watch(
 const route = useRoute();
 const router = useRouter();
 
-const abas: Aba[] = [
-    { para: '/', rotulo: 'Início', icone: House, prefixo: '/' },
-    { para: '/mandatos', rotulo: 'Mandatos', icone: CalendarRange, prefixo: '/mandatos' },
-    { para: '/temas', rotulo: 'Temas', icone: LayoutGrid, prefixo: '/temas' },
-    { para: '/teste', rotulo: 'Teste você', icone: SlidersHorizontal, prefixo: '/teste', tutorial: 'aba-teste' },
-    { para: '/visoes', rotulo: 'Visões', icone: Compass, prefixo: '/visoes' },
-    { para: '/como-foi-feito', rotulo: 'Como foi feito', curto: 'Método', icone: BookOpen, prefixo: '/como-foi-feito' },
-];
+const abas = ABAS;
 
 // o detalhe de um número pertence à aba Temas
 const atual = computed(() => (route.path.startsWith('/indicadores') ? '/temas' : route.path));

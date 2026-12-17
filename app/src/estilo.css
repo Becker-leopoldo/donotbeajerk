@@ -101,6 +101,13 @@ body {
     box-shadow: 0 0 0 4px var(--cartao);
 }
 
+/* O conteúdo recebe foco só para o leitor de tela anunciar a tela nova; não é algo que se aciona,
+   então não desenha moldura (aparecia como uma borda preta em volta da página toda). */
+#conteudo:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
 /* termo do glossário: sublinhado pontilhado, abre a definição */
 .termo {
     text-decoration: underline dotted;

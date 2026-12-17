@@ -91,6 +91,8 @@ export function simbolo(z: number | null): string {
     if (z == null || Number.isNaN(z)) return '–';
     const f = faixaDaNota(z);
     if (f === 'perto') return '●';
+    if (f === 'bem-acima') return '▲▲';
+    if (f === 'bem-abaixo') return '▼▼';
     return z > 0 ? '▲' : '▼';
 }
 

@@ -10,7 +10,7 @@ import MapaTemas from '@/components/painel/MapaTemas.vue';
 import TermoGlossario from '@/components/painel/TermoGlossario.vue';
 import { slug } from '@/lib/dados';
 import { faixaDoMandato, TEXTO_FAIXA } from '@/lib/vistas';
-import { comSinal, falado, mesAno, notaEmPalavras, simbolo } from '@/lib/formato';
+import { comSinal, mesAno, notaEmPalavras, simbolo } from '@/lib/formato';
 import { leitura } from '@/lib/modo';
 </script>
 
@@ -38,10 +38,12 @@ import { leitura } from '@/lib/modo';
                                 <template v-else>{{ mesAno(m.inicio) }} a {{ mesAno(m.fim) }} · {{ m.meses }} meses</template>
                             </p>
                         </div>
-                        <div class="max-w-[45%] text-right text-sm">
-                            <p class="font-medium leading-tight">{{ TEXTO_FAIXA[faixaDoMandato(dados, m.mandato)] }}</p>
-                            <p class="text-xs text-suave" :aria-label="`Nota geral ${falado(dados.total[m.mandato])}, ${notaEmPalavras(dados.total[m.mandato] ?? null)}`">
-                                <span aria-hidden="true">nota {{ simbolo(dados.total[m.mandato] ?? null) }} {{ comSinal(dados.total[m.mandato]) }}</span>
+                        <div class="max-w-[50%] text-right text-sm">
+                            <p class="font-medium leading-tight" :aria-label="`No geral, ${notaEmPalavras(dados.total[m.mandato] ?? null)}`">
+                                <span aria-hidden="true">{{ simbolo(dados.total[m.mandato] ?? null) }} No geral: {{ notaEmPalavras(dados.total[m.mandato] ?? null).replace(' do período', '') }}</span>
+                            </p>
+                            <p v-if="leitura.modo === 'analista'" class="text-xs text-suave">
+                                nota {{ comSinal(dados.total[m.mandato]) }} · {{ TEXTO_FAIXA[faixaDoMandato(dados, m.mandato)] }}
                             </p>
                         </div>
                         <ChevronRight class="size-5 shrink-0 text-suave" aria-hidden="true" />
@@ -49,8 +51,8 @@ import { leitura } from '@/lib/modo';
                 </li>
             </ol>
             <p class="text-sm text-suave">
-                A nota geral é a <TermoGlossario termo="notaGeral">média dos 10 temas</TermoGlossario>. A diferença entre mandatos do grupo do meio
-                é pequena e muda conforme o cálculo: veja a aba "Teste você".
+                "No geral" é a <TermoGlossario termo="notaGeral">média dos 10 temas</TermoGlossario>, comparada com a média dos 7 mandatos. As
+                diferenças pequenas mudam conforme o peso de cada tema: veja "Teste você", em Mais.
             </p>
 
             <section v-if="leitura.modo === 'analista'" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-mapa">
