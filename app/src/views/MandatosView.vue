@@ -1,0 +1,62 @@
+<script setup lang="ts">
+/**
+ * Aba Mandatos: linha do tempo com os 7 mandatos (datas, duração, em andamento), em ordem de data.
+ * No desktop, também o mapa dos temas; no celular, cada mandato abre a sua ficha.
+ */
+import { ChevronRight } from '@lucide/vue';
+import { RouterLink } from 'vue-router';
+import EstadoDados from '@/components/painel/EstadoDados.vue';
+import MapaTemas from '@/components/painel/MapaTemas.vue';
+import TermoGlossario from '@/components/painel/TermoGlossario.vue';
+import { slug } from '@/lib/dados';
+import { faixaDoMandato, TEXTO_FAIXA } from '@/lib/vistas';
+import { comSinal, falado, mesAno, notaEmPalavras, simbolo } from '@/lib/formato';
+import { leitura } from '@/lib/modo';
+</script>
+
+<template>
+    <EstadoDados v-slot="{ dados }">
+        <div class="space-y-6">
+            <header>
+                <h1 class="text-2xl font-semibold">Mandatos</h1>
+                <p class="mt-1 max-w-prose text-[15px]">
+                    Os 7 <TermoGlossario termo="mandato">mandatos</TermoGlossario> de 2003 a 2026, em ordem de data. Toque em um para ver a ficha:
+                    como cada número estava no começo e no fim, e a nota de cada tema.
+                </p>
+            </header>
+
+            <ol class="space-y-2" aria-label="Linha do tempo dos mandatos">
+                <li v-for="m in dados.mandatos" :key="m.mandato">
+                    <RouterLink
+                        :to="`/mandatos/${slug(m.mandato)}`"
+                        class="flex min-h-14 items-center gap-3 rounded-xl border border-linha bg-cartao p-3 hover:border-texto"
+                    >
+                        <div class="min-w-0 flex-1">
+                            <p class="font-semibold">{{ m.mandato }}</p>
+                            <p class="text-sm text-suave">
+                                <template v-if="m.em_andamento">{{ mesAno(m.inicio) }} a {{ mesAno(m.fim) }} (previsto) · em andamento</template>
+                                <template v-else>{{ mesAno(m.inicio) }} a {{ mesAno(m.fim) }} · {{ m.meses }} meses</template>
+                            </p>
+                        </div>
+                        <div class="max-w-[45%] text-right text-sm">
+                            <p class="font-medium leading-tight">{{ TEXTO_FAIXA[faixaDoMandato(dados, m.mandato)] }}</p>
+                            <p class="text-xs text-suave" :aria-label="`Nota geral ${falado(dados.total[m.mandato])}, ${notaEmPalavras(dados.total[m.mandato] ?? null)}`">
+                                <span aria-hidden="true">nota {{ simbolo(dados.total[m.mandato] ?? null) }} {{ comSinal(dados.total[m.mandato]) }}</span>
+                            </p>
+                        </div>
+                        <ChevronRight class="size-5 shrink-0 text-suave" aria-hidden="true" />
+                    </RouterLink>
+                </li>
+            </ol>
+            <p class="text-sm text-suave">
+                A nota geral é a <TermoGlossario termo="notaGeral">média dos 10 temas</TermoGlossario>. A diferença entre mandatos do grupo do meio
+                é pequena e muda conforme o cálculo: veja a aba "Teste você".
+            </p>
+
+            <section v-if="leitura.modo === 'analista'" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-mapa">
+                <h2 id="titulo-mapa" class="mb-2 font-semibold">Todos os temas, mandato por mandato</h2>
+                <MapaTemas :dados="dados" />
+            </section>
+        </div>
+    </EstadoDados>
+</template>

@@ -1,0 +1,7 @@
+__pycache__/
+saida/
+dados_brutos/
+publico/
+app/
+web/
+*.zip

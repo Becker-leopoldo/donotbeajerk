@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans';
+@import 'driver.js/dist/driver.css';
+
+/*
+ * Interface em preto, branco e cinza; dados em cor (pedido do dono, 12/2026: "bem claro, entendível").
+ * Notas: azul = acima da média do período, laranja = abaixo, cinza = perto; quanto mais forte, mais longe.
+ * Azul↔laranja e não vermelho↔verde: não sugere "bom/ruim" de semáforo, não usa a cor de nenhum
+ * partido grande (vermelho, verde-amarelo) e é o par mais seguro para daltonismo. Validado com o
+ * validate_palette.js da skill dataviz (cada braço ordinal; acima×abaixo ΔE ≥ 18 em protan, claro e escuro).
+ * A cor nunca está sozinha: o número, o símbolo (▲ ▼ ●) e as palavras dizem o mesmo.
+ */
+@theme inline {
+    --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-fundo: var(--fundo);
+    --color-cartao: var(--cartao);
+    --color-texto: var(--texto);
+    --color-suave: var(--suave);
+    --color-linha: var(--linha);
+    --color-marca: var(--marca);
+    --color-marca-texto: var(--marca-texto);
+    --color-g1: var(--g1);
+    --color-g2: var(--g2);
+    --color-g3: var(--g3);
+    --color-borda-dado: var(--borda-dado);
+    --color-azul-1: var(--azul-1);
+    --color-azul-2: var(--azul-2);
+    --color-laranja-1: var(--laranja-1);
+    --color-laranja-2: var(--laranja-2);
+    --color-perto: var(--perto);
+    --color-sobre-forte: var(--sobre-forte);
+}
+
+:root {
+    color-scheme: light;
+    --fundo: #f5f5f4;
+    --cartao: #ffffff;
+    --texto: #171717;
+    --suave: #525252; /* 7,4:1 sobre branco */
+    --linha: #d4d4d4;
+    --marca: #171717;
+    --marca-texto: #ffffff;
+    /* barras: distância da média (perto, acima/abaixo, bem acima/abaixo) */
+    --g1: #e5e5e5;
+    --g2: #a3a3a3;
+    --g3: #404040;
+    --borda-dado: #525252; /* barra clara com borda: 3:1 contra o fundo */
+    --grade: #e5e5e5;
+    --eixo: #737373;
+    /* notas: acima (azul) e abaixo (laranja) da média; 1 = um pouco, 2 = bem */
+    --azul-1: #84b9f3;
+    --azul-2: #1b64be;
+    --laranja-1: #f39a66;
+    --laranja-2: #b54a17;
+    --perto: #e5e5e5;
+    --sobre-forte: #ffffff; /* texto sobre azul-2 (6,2:1) e laranja-2 (4,8:1) */
+    --linha-dado: #1b64be;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --fundo: #0a0a0a;
+        --cartao: #171717;
+        --texto: #f5f5f5;
+        --suave: #a3a3a3; /* 7,3:1 sobre #171717 */
+        --linha: #333333;
+        --marca: #f5f5f5;
+        --marca-texto: #0a0a0a;
+        --g1: #333333;
+        --g2: #5c5c5c; /* texto claro sobre ele: 6,4:1 */
+        --g3: #d4d4d4;
+        --borda-dado: #a3a3a3;
+        --grade: #262626;
+        --eixo: #8a8a8a;
+        --azul-1: #1f4f8a;
+        --azul-2: #519ced;
+        --laranja-1: #8a3f14;
+        --laranja-2: #e76624;
+        --perto: #333333;
+        --sobre-forte: #0a0a0a;
+        --linha-dado: #519ced;
+    }
+}
+
+html {
+    font-family: var(--font-sans);
+    background: var(--fundo);
+    color: var(--texto);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+/* Foco visível: anel preto de 2 px com contorno branco (claro e escuro) */
+:focus-visible {
+    outline: 2px solid var(--texto);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--cartao);
+}
+
+/* termo do glossário: sublinhado pontilhado, abre a definição */
+.termo {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    cursor: help;
+}
+
+svg text {
+    fill: var(--suave);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+}
+
+svg text.forte {
+    fill: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Tutorial (padrão UP, skill padrao-tutorial-up) */
+.driver-popover.up-tutorial {
+    font-family: inherit;
+    border-radius: 10px;
+    max-width: 340px;
+    background: var(--cartao);
+    color: var(--texto);
+}
+.driver-popover.up-tutorial footer.driver-popover-footer {
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    z-index: auto;
+}
+.driver-popover.up-tutorial .driver-popover-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+.driver-popover.up-tutorial .driver-popover-description {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto);
+}
+.driver-popover.up-tutorial .driver-popover-progress-text {
+    color: var(--suave);
+}
+.driver-popover.up-tutorial .driver-popover-navigation-btns button {
+    text-shadow: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    min-height: 40px;
+    background: var(--cartao);
+    color: var(--texto);
+    border: 1px solid var(--linha);
+}
+.driver-popover.up-tutorial .driver-popover-next-btn {
+    background: var(--marca);
+    border-color: var(--marca);
+    color: var(--marca-texto);
+}
+.driver-popover.up-tutorial .driver-popover-arrow {
+    border-color: var(--cartao);
+}
+.driver-popover.up-tutorial .driver-popover-close-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+}
+
+.driver-popover.up-tutorial .up-tutorial-nunca-mais {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 8px;
+    padding: 8px 0 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: 13px;
+    color: var(--suave);
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 40px;
+}

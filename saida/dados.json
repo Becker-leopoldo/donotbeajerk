@@ -1,0 +1,5285 @@
+{
+ "versao": 2,
+ "gerado_em": "2026-12-16T20:03:09-03:00",
+ "modo": "offline",
+ "mandatos": [
+  {
+   "mandato": "Lula I",
+   "inicio": "2003-01",
+   "fim": "2006-12",
+   "meses": 48,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Lula II",
+   "inicio": "2007-01",
+   "fim": "2010-12",
+   "meses": 48,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Dilma I",
+   "inicio": "2011-01",
+   "fim": "2014-12",
+   "meses": 48,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Dilma II",
+   "inicio": "2015-01",
+   "fim": "2016-04",
+   "meses": 16,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Temer",
+   "inicio": "2016-05",
+   "fim": "2018-12",
+   "meses": 32,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Bolsonaro",
+   "inicio": "2019-01",
+   "fim": "2022-12",
+   "meses": 48,
+   "em_andamento": false
+  },
+  {
+   "mandato": "Lula III",
+   "inicio": "2023-01",
+   "fim": "2026-12",
+   "meses": 48,
+   "em_andamento": true
+  }
+ ],
+ "pilares": [
+  {
+   "id": "crescimento",
+   "pilar": "Crescimento",
+   "indicadores": [
+    "pib_pc"
+   ],
+   "valores": {
+    "Lula I": 0.593362,
+    "Lula II": 1.132422,
+    "Dilma I": 0.263253,
+    "Dilma II": -2.132838,
+    "Temer": -0.521946,
+    "Bolsonaro": -0.022937,
+    "Lula III": 0.688684
+   }
+  },
+  {
+   "id": "inflacao",
+   "pilar": "Inflação",
+   "indicadores": [
+    "inflacao_meta"
+   ],
+   "valores": {
+    "Lula I": -0.148948,
+    "Lula II": 0.894645,
+    "Dilma I": 0.347943,
+    "Dilma II": -2.284327,
+    "Temer": 0.823941,
+    "Bolsonaro": -0.031198,
+    "Lula III": 0.397942
+   }
+  },
+  {
+   "id": "fiscal",
+   "pilar": "Fiscal",
+   "indicadores": [
+    "divida_bruta",
+    "primario"
+   ],
+   "valores": {
+    "Lula I": 1.412777,
+    "Lula II": 0.963717,
+    "Dilma I": 0.375345,
+    "Dilma II": -1.435862,
+    "Temer": -0.717212,
+    "Bolsonaro": -0.130838,
+    "Lula III": -0.467927
+   }
+  },
+  {
+   "id": "emprego",
+   "pilar": "Emprego",
+   "indicadores": [
+    "desemprego"
+   ],
+   "valores": {
+    "Lula I": 0.263588,
+    "Lula II": 0.32005,
+    "Dilma I": 0.388749,
+    "Dilma II": -2.363581,
+    "Temer": -0.080288,
+    "Bolsonaro": 0.761962,
+    "Lula III": 0.70952
+   }
+  },
+  {
+   "id": "social",
+   "pilar": "Social",
+   "indicadores": [
+    "pobreza",
+    "gini"
+   ],
+   "valores": {
+    "Lula I": 0.53938,
+    "Lula II": 0.816116,
+    "Dilma I": 0.36,
+    "Dilma II": -1.448772,
+    "Temer": -1.458949,
+    "Bolsonaro": 0.137179,
+    "Lula III": 1.055045
+   }
+  },
+  {
+   "id": "estado",
+   "pilar": "Estado",
+   "indicadores": [
+    "carga",
+    "despesa",
+    "produtividade",
+    "investimento"
+   ],
+   "valores": {
+    "Lula I": -0.380604,
+    "Lula II": 0.828396,
+    "Dilma I": 1.092812,
+    "Dilma II": -1.066574,
+    "Temer": -0.275596,
+    "Bolsonaro": 0.089499,
+    "Lula III": -0.287933
+   }
+  },
+  {
+   "id": "corrupcao",
+   "pilar": "Corrupção",
+   "indicadores": [
+    "corrupcao"
+   ],
+   "valores": {
+    "Lula I": -1.19024,
+    "Lula II": 1.65437,
+    "Dilma I": -0.804069,
+    "Dilma II": -0.934606,
+    "Temer": -0.175862,
+    "Bolsonaro": 0.376199,
+    "Lula III": 1.074207
+   }
+  },
+  {
+   "id": "saude_educacao",
+   "pilar": "Saúde e educação",
+   "indicadores": [
+    "gasto_educacao",
+    "gasto_saude"
+   ],
+   "valores": {
+    "Lula I": 0.585292,
+    "Lula II": 1.139125,
+    "Dilma I": 0.14794,
+    "Dilma II": -1.123654,
+    "Temer": -1.148117,
+    "Bolsonaro": -0.097078,
+    "Lula III": 0.992985
+   }
+  },
+  {
+   "id": "poder_compra",
+   "pilar": "Poder de compra",
+   "indicadores": [
+    "salario_minimo"
+   ],
+   "valores": {
+    "Lula I": 1.913172,
+    "Lula II": 0.317628,
+    "Dilma I": -0.097626,
+    "Dilma II": 0.305967,
+    "Temer": -1.209889,
+    "Bolsonaro": -1.291522,
+    "Lula III": 0.062271
+   }
+  },
+  {
+   "id": "seguranca",
+   "pilar": "Segurança",
+   "indicadores": [
+    "homicidios"
+   ],
+   "valores": {
+    "Lula I": -0.134524,
+    "Lula II": -0.87784,
+    "Dilma I": -1.655804,
+    "Dilma II": -0.11934,
+    "Temer": 0.314128,
+    "Bolsonaro": 1.622625,
+    "Lula III": 0.850755
+   }
+  }
+ ],
+ "indicadores": [
+  {
+   "id": "pib_pc",
+   "indicador": "PIB per capita (%/ano)",
+   "pilar": "crescimento",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "ibge_pibpc",
+     "descricao": "PIB per capita, variação em volume (%) — tabela 6784",
+     "link": "https://sidra.ibge.gov.br/tabela/6784"
+    },
+    {
+     "serie": "pibpc_trimestral",
+     "descricao": "IBGE, Contas Nacionais Trimestrais (03/03/2026): PIB per capita 2025 +1,9%. Usado só se a tabela anual 6784 ainda não tiver o ano",
+     "link": null
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": 2.336134,
+    "Lula II": 3.633505,
+    "Dilma I": 1.541652,
+    "Dilma II": -4.225088,
+    "Temer": -0.348109,
+    "Bolsonaro": 0.852869,
+    "Lula III": 2.565549
+   }
+  },
+  {
+   "id": "inflacao_meta",
+   "indicador": "Desvio da meta de inflação (p.p.)",
+   "pilar": "inflacao",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "bcb_433",
+     "descricao": "IPCA, variação mensal (%)",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
+    },
+    {
+     "serie": "metas_cmn",
+     "descricao": "Conselho Monetário Nacional / Banco Central, histórico de metas",
+     "link": null
+    }
+   ],
+   "dados_ate": "2026",
+   "valores": {
+    "Lula I": 2.487138,
+    "Lula II": 0.760506,
+    "Dilma I": 1.665028,
+    "Dilma II": 6.02014,
+    "Temer": 0.877486,
+    "Bolsonaro": 2.29232,
+    "Lula III": 1.582305
+   }
+  },
+  {
+   "id": "divida_bruta",
+   "indicador": "Dívida bruta (p.p./ano)",
+   "pilar": "fiscal",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "bcb_4537",
+     "descricao": "Dívida bruta do governo geral (% PIB), metodologia até 2007",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4537/dados?formato=json"
+    },
+    {
+     "serie": "bcb_13762",
+     "descricao": "Dívida bruta do governo geral (% PIB), metodologia atual",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json"
+    }
+   ],
+   "dados_ate": "2026-10",
+   "valores": {
+    "Lula I": -2.875,
+    "Lula II": -0.9275,
+    "Dilma I": 1.1275,
+    "Dilma II": 7.755,
+    "Temer": 3.24375,
+    "Bolsonaro": -0.8975,
+    "Lula III": 3.026087
+   }
+  },
+  {
+   "id": "primario",
+   "indicador": "Déficit primário médio (% PIB)",
+   "pilar": "fiscal",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "bcb_5793",
+     "descricao": "NFSP primário, 12 meses (% PIB; positivo = déficit)",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados?formato=json"
+    }
+   ],
+   "dados_ate": "2026-10",
+   "valores": {
+    "Lula I": -3.455,
+    "Lula II": -2.7825,
+    "Dilma I": -1.5675,
+    "Dilma II": 1.97,
+    "Temer": 1.83125,
+    "Bolsonaro": 2.0275,
+    "Lula III": 0.8775
+   }
+  },
+  {
+   "id": "desemprego",
+   "indicador": "Desemprego (p.p./ano)",
+   "pilar": "emprego",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "wb_SL.UEM.TOTL.ZS",
+     "descricao": "Desemprego, estimativa OIT (%) — usada de Lula I a Dilma I (até 2014)",
+     "link": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=BR"
+    },
+    {
+     "serie": "ibge_4099",
+     "descricao": "Taxa de desocupação trimestral, PNAD Contínua (%) — tabela 4099",
+     "link": "https://sidra.ibge.gov.br/tabela/4099"
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": -0.23725,
+    "Lula II": -0.318,
+    "Dilma I": -0.41625,
+    "Dilma II": 3.52,
+    "Temer": 0.254545,
+    "Bolsonaro": -0.95,
+    "Lula III": -0.875
+   }
+  },
+  {
+   "id": "pobreza",
+   "indicador": "Pobreza (p.p./ano)",
+   "pilar": "social",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "wb_SI.POV.UMIC",
+     "descricao": "Pobreza a US$ 8,30/dia PPC 2021 (%)",
+     "link": "https://data.worldbank.org/indicator/SI.POV.UMIC?locations=BR"
+    }
+   ],
+   "dados_ate": "2024",
+   "valores": {
+    "Lula I": -1.525,
+    "Lula II": -2.3625,
+    "Dilma I": -1.9625,
+    "Dilma II": 1.175,
+    "Temer": 0.275,
+    "Bolsonaro": -0.85,
+    "Lula III": -2.35
+   }
+  },
+  {
+   "id": "gini",
+   "indicador": "Gini (pontos/ano)",
+   "pilar": "social",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "wb_SI.POV.GINI",
+     "descricao": "Gini (Banco Mundial, microdados PNAD/PNADC)",
+     "link": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=BR"
+    }
+   ],
+   "dados_ate": "2024",
+   "valores": {
+    "Lula I": -0.625,
+    "Lula II": -0.575,
+    "Dilma I": -0.3,
+    "Dilma II": 0.225,
+    "Temer": 0.5625,
+    "Bolsonaro": -0.5,
+    "Lula III": -0.8
+   }
+  },
+  {
+   "id": "corrupcao",
+   "indicador": "Controle da corrupção (variação por ano)",
+   "pilar": "corrupcao",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "wb_GOV_WGI_CC.EST",
+     "descricao": "Controle da Corrupção (WGI, estimativa)",
+     "link": "https://data.worldbank.org/indicator/GOV_WGI_CC.EST?locations=BR"
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": -0.07875,
+    "Lula II": 0.052,
+    "Dilma I": -0.061,
+    "Dilma II": -0.067,
+    "Temer": -0.032125,
+    "Bolsonaro": -0.00675,
+    "Lula III": 0.025333
+   }
+  },
+  {
+   "id": "homicidios",
+   "indicador": "Homicídios por 100 mil (variação por ano)",
+   "pilar": "seguranca",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "sim_homicidios",
+     "descricao": "Óbitos por homicídio, X85–Y09 + Y35–Y36 (SIM/DATASUS)",
+     "link": "http://tabnet.datasus.gov.br/cgi/deftohtm.exe?sim/cnv/ext10uf.def"
+    },
+    {
+     "serie": "wb_SP.POP.TOTL",
+     "descricao": "População (Banco Mundial, a partir das estimativas do IBGE e da ONU)",
+     "link": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR"
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": -0.319625,
+    "Lula II": 0.185203,
+    "Dilma I": 0.713562,
+    "Dilma II": -0.329937,
+    "Temer": -0.62433,
+    "Bolsonaro": -1.513004,
+    "Lula III": -0.988784
+   }
+  },
+  {
+   "id": "carga",
+   "indicador": "Carga tributária (p.p./ano)",
+   "pilar": "estado",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "carga_antiga",
+     "descricao": "Receita Federal, via TCU (Contas do Governo 2010, ficha 3.1) — PIB antigo",
+     "link": null
+    },
+    {
+     "serie": "carga_tesouro",
+     "descricao": "Tesouro Nacional, Boletim da Carga Tributária Bruta do Governo Geral 2025 (série revisada)",
+     "link": null
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": 0.5475,
+    "Lula II": -0.03,
+    "Dilma I": -0.2,
+    "Dilma II": 0.175,
+    "Temer": 0.25,
+    "Bolsonaro": 0.2,
+    "Lula III": 0.4
+   }
+  },
+  {
+   "id": "despesa",
+   "indicador": "Despesa do governo central (p.p./ano)",
+   "pilar": "estado",
+   "maior_melhor": false,
+   "fontes": [
+    {
+     "serie": "despesa_gc",
+     "descricao": "Tesouro, Resultado do Tesouro Nacional, série 10.03.1 (12 meses/PIB). ATENÇÃO: lido de republicação (ValorFinal); conferir na planilha oficial do RTN",
+     "link": null
+    }
+   ],
+   "dados_ate": "2026-10",
+   "valores": {
+    "Lula I": 0.225,
+    "Lula II": 0.35,
+    "Dilma I": -0.025,
+    "Dilma II": 1.35,
+    "Temer": -0.225,
+    "Bolsonaro": -0.325,
+    "Lula III": 0.313043
+   }
+  },
+  {
+   "id": "produtividade",
+   "indicador": "Produtividade por trabalhador (%/ano)",
+   "pilar": "estado",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "wb_SL.GDP.PCAP.EM.KD",
+     "descricao": "PIB por pessoa ocupada (OIT, PPC 2021)",
+     "link": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=BR"
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": 1.068563,
+    "Lula II": 3.210793,
+    "Dilma I": 1.250074,
+    "Dilma II": -2.795036,
+    "Temer": 0.197209,
+    "Bolsonaro": 0.021774,
+    "Lula III": 1.238718
+   }
+  },
+  {
+   "id": "investimento",
+   "indicador": "Investimento médio (% PIB)",
+   "pilar": "estado",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "wb_NE.GDI.FTOT.ZS",
+     "descricao": "Formação bruta de capital fixo (% PIB)",
+     "link": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS?locations=BR"
+    }
+   ],
+   "dados_ate": "2025",
+   "valores": {
+    "Lula I": 17.0475,
+    "Lula II": 19.255,
+    "Dilma I": 20.5275,
+    "Dilma II": 17.26,
+    "Temer": 15.0025,
+    "Bolsonaro": 16.9375,
+    "Lula III": 16.72
+   }
+  },
+  {
+   "id": "gasto_educacao",
+   "indicador": "Gasto em educação, real por habitante (%/ano)",
+   "pilar": "saude_educacao",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "wb_SE.XPD.TOTL.GD.ZS",
+     "descricao": "Gasto público em educação (% PIB), INEP/UNESCO",
+     "link": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=BR"
+    },
+    {
+     "serie": "ibge_pibpc",
+     "descricao": "PIB per capita, variação em volume (%) — tabela 6784",
+     "link": "https://sidra.ibge.gov.br/tabela/6784"
+    }
+   ],
+   "dados_ate": "2022",
+   "valores": {
+    "Lula I": 9.251076,
+    "Lula II": 7.544585,
+    "Dilma I": 2.85942,
+    "Dilma II": -0.417809,
+    "Temer": -1.40924,
+    "Bolsonaro": -1.15231,
+    "Lula III": null
+   }
+  },
+  {
+   "id": "gasto_saude",
+   "indicador": "Gasto em saúde, real por habitante (%/ano)",
+   "pilar": "saude_educacao",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "wb_SH.XPD.GHED.GD.ZS",
+     "descricao": "Gasto público em saúde (% PIB), OMS",
+     "link": "https://data.worldbank.org/indicator/SH.XPD.GHED.GD.ZS?locations=BR"
+    },
+    {
+     "serie": "ibge_pibpc",
+     "descricao": "PIB per capita, variação em volume (%) — tabela 6784",
+     "link": "https://sidra.ibge.gov.br/tabela/6784"
+    }
+   ],
+   "dados_ate": "2023",
+   "valores": {
+    "Lula I": 1.314512,
+    "Lula II": 3.895907,
+    "Dilma I": 2.396609,
+    "Dilma II": -0.628985,
+    "Temer": -0.312853,
+    "Bolsonaro": 3.176591,
+    "Lula III": 3.620469
+   }
+  },
+  {
+   "id": "salario_minimo",
+   "indicador": "Salário mínimo real (%/ano)",
+   "pilar": "poder_compra",
+   "maior_melhor": true,
+   "fontes": [
+    {
+     "serie": "bcb_1619",
+     "descricao": "Salário mínimo nominal (R$)",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados?formato=json"
+    },
+    {
+     "serie": "bcb_188",
+     "descricao": "INPC, variação mensal (%)",
+     "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.188/dados?formato=json"
+    },
+    {
+     "serie": "salario_minimo_decretos",
+     "descricao": "Leis e decretos do salário mínimo (valor vigente em dezembro). Só completam a série SGS 1619 quando falta o mês (o cache tem poucos pontos)",
+     "link": null
+    }
+   ],
+   "dados_ate": "2026-10",
+   "valores": {
+    "Lula I": 8.445498,
+    "Lula II": 4.092599,
+    "Dilma I": 2.95972,
+    "Dilma II": 4.060786,
+    "Temer": -0.074711,
+    "Bolsonaro": -0.297416,
+    "Lula III": 3.395944
+   }
+  }
+ ],
+ "total": {
+  "Lula I": 0.345326,
+  "Lula II": 0.718863,
+  "Dilma I": 0.041854,
+  "Dilma II": -1.260359,
+  "Temer": -0.444979,
+  "Bolsonaro": 0.141389,
+  "Lula III": 0.507555
+ },
+ "referencia_total": {
+  "Lula I": 0.36,
+  "Lula II": 0.9,
+  "Dilma I": 0.2,
+  "Dilma II": -1.3,
+  "Temer": -0.52,
+  "Bolsonaro": -0.04,
+  "Lula III": 0.45
+ },
+ "cenarios": [
+  {
+   "cenario": "10 pilares (base)",
+   "grupo": "base",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.345326,
+    "Lula II": 0.718863,
+    "Dilma I": 0.041854,
+    "Dilma II": -1.260359,
+    "Temer": -0.444979,
+    "Bolsonaro": 0.141389,
+    "Lula III": 0.507555
+   }
+  },
+  {
+   "cenario": "8 pilares (sem saúde/educação e poder de compra)",
+   "grupo": "temas",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Bolsonaro",
+    "Lula I",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 0,
+    "poder_compra": 0,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.119349,
+    "Lula II": 0.716485,
+    "Dilma I": 0.046029,
+    "Dilma II": -1.473238,
+    "Temer": -0.261473,
+    "Bolsonaro": 0.350311,
+    "Lula III": 0.502537
+   }
+  },
+  {
+   "cenario": "5 pilares originais",
+   "grupo": "temas",
+   "ordem": [
+    "Lula II",
+    "Lula I",
+    "Lula III",
+    "Dilma I",
+    "Bolsonaro",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 0,
+    "corrupcao": 0,
+    "saude_educacao": 0,
+    "poder_compra": 0,
+    "seguranca": 0
+   },
+   "totais": {
+    "Lula I": 0.532032,
+    "Lula II": 0.82539,
+    "Dilma I": 0.347058,
+    "Dilma II": -1.933076,
+    "Temer": -0.390891,
+    "Bolsonaro": 0.142834,
+    "Lula III": 0.476653
+   }
+  },
+  {
+   "cenario": "2016 inteiro para Dilma",
+   "grupo": "2016",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.299033,
+    "Lula II": 0.758792,
+    "Dilma I": 0.045701,
+    "Dilma II": -1.431649,
+    "Temer": -0.19142,
+    "Bolsonaro": 0.085557,
+    "Lula III": 0.483108
+   }
+  },
+  {
+   "cenario": "2016 inteiro para Temer",
+   "grupo": "2016",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.346815,
+    "Lula II": 0.721061,
+    "Dilma I": 0.080562,
+    "Dilma II": -1.323923,
+    "Temer": -0.49262,
+    "Bolsonaro": 0.183811,
+    "Lula III": 0.534303
+   }
+  },
+  {
+   "cenario": "Sem 2020 (pandemia, só o choque)",
+   "grupo": "crises",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.324191,
+    "Lula II": 0.702952,
+    "Dilma I": 0.058821,
+    "Dilma II": -1.191309,
+    "Temer": -0.43928,
+    "Bolsonaro": 0.152169,
+    "Lula III": 0.440087
+   }
+  },
+  {
+   "cenario": "Sem 2020 e 2021 (choque e recuperação)",
+   "grupo": "crises",
+   "ordem": [
+    "Lula II",
+    "Bolsonaro",
+    "Lula III",
+    "Lula I",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.296823,
+    "Lula II": 0.669826,
+    "Dilma I": 0.027587,
+    "Dilma II": -1.287538,
+    "Temer": -0.556866,
+    "Bolsonaro": 0.521759,
+    "Lula III": 0.388081
+   }
+  },
+  {
+   "cenario": "Sem precatórios de 2023",
+   "grupo": "conta",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.345077,
+    "Lula II": 0.718524,
+    "Dilma I": 0.041352,
+    "Dilma II": -1.261337,
+    "Temer": -0.445938,
+    "Bolsonaro": 0.140403,
+    "Lula III": 0.511568
+   }
+  },
+  {
+   "cenario": "Efeitos com um ano de atraso",
+   "grupo": "defasagem",
+   "ordem": [
+    "Lula II",
+    "Lula I",
+    "Lula III",
+    "Temer",
+    "Bolsonaro",
+    "Dilma I",
+    "Dilma II"
+   ],
+   "pesos": null,
+   "totais": {
+    "Lula I": 0.670922,
+    "Lula II": 0.72226,
+    "Dilma I": -0.506474,
+    "Dilma II": -0.944277,
+    "Temer": 0.022965,
+    "Bolsonaro": -0.075308,
+    "Lula III": 0.257905
+   }
+  },
+  {
+   "cenario": "Sem o pilar crescimento",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 0,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.317766,
+    "Lula II": 0.672912,
+    "Dilma I": 0.017254,
+    "Dilma II": -1.163417,
+    "Temer": -0.436427,
+    "Bolsonaro": 0.159648,
+    "Lula III": 0.487429
+   }
+  },
+  {
+   "cenario": "Crescimento com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 2,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.367874,
+    "Lula II": 0.756459,
+    "Dilma I": 0.061982,
+    "Dilma II": -1.339675,
+    "Temer": -0.451976,
+    "Bolsonaro": 0.12645,
+    "Lula III": 0.524021
+   }
+  },
+  {
+   "cenario": "Sem o pilar inflação",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 0,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.400245,
+    "Lula II": 0.699332,
+    "Dilma I": 0.007844,
+    "Dilma II": -1.146585,
+    "Temer": -0.58597,
+    "Bolsonaro": 0.160565,
+    "Lula III": 0.519734
+   }
+  },
+  {
+   "cenario": "Inflação com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 2,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.300392,
+    "Lula II": 0.734843,
+    "Dilma I": 0.069681,
+    "Dilma II": -1.353447,
+    "Temer": -0.329623,
+    "Bolsonaro": 0.125699,
+    "Lula III": 0.49759
+   }
+  },
+  {
+   "cenario": "Sem o pilar fiscal",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 0,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.22672,
+    "Lula II": 0.691657,
+    "Dilma I": 0.0048,
+    "Dilma II": -1.240858,
+    "Temer": -0.414731,
+    "Bolsonaro": 0.171637,
+    "Lula III": 0.615942
+   }
+  },
+  {
+   "cenario": "Fiscal com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula I",
+    "Lula III",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 2,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.442367,
+    "Lula II": 0.741122,
+    "Dilma I": 0.072172,
+    "Dilma II": -1.276314,
+    "Temer": -0.469727,
+    "Bolsonaro": 0.116641,
+    "Lula III": 0.418875
+   }
+  },
+  {
+   "cenario": "Sem o pilar emprego",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 0,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.354408,
+    "Lula II": 0.763175,
+    "Dilma I": 0.00331,
+    "Dilma II": -1.137779,
+    "Temer": -0.4855,
+    "Bolsonaro": 0.072437,
+    "Lula III": 0.485114
+   }
+  },
+  {
+   "cenario": "Emprego com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 2,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.337895,
+    "Lula II": 0.682607,
+    "Dilma I": 0.07339,
+    "Dilma II": -1.360652,
+    "Temer": -0.411825,
+    "Bolsonaro": 0.197805,
+    "Lula III": 0.525915
+   }
+  },
+  {
+   "cenario": "Sem o pilar social",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 0,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.323764,
+    "Lula II": 0.708057,
+    "Dilma I": 0.006505,
+    "Dilma II": -1.239424,
+    "Temer": -0.332316,
+    "Bolsonaro": 0.141857,
+    "Lula III": 0.446723
+   }
+  },
+  {
+   "cenario": "Social com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 2,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.362967,
+    "Lula II": 0.727704,
+    "Dilma I": 0.070777,
+    "Dilma II": -1.277487,
+    "Temer": -0.537158,
+    "Bolsonaro": 0.141006,
+    "Lula III": 0.557327
+   }
+  },
+  {
+   "cenario": "Sem o pilar estado",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 0,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.425985,
+    "Lula II": 0.706693,
+    "Dilma I": -0.074919,
+    "Dilma II": -1.28189,
+    "Temer": -0.463799,
+    "Bolsonaro": 0.147155,
+    "Lula III": 0.595942
+   }
+  },
+  {
+   "cenario": "Estado com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Dilma I",
+    "Bolsonaro",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 2,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.279332,
+    "Lula II": 0.728821,
+    "Dilma I": 0.137396,
+    "Dilma II": -1.242742,
+    "Temer": -0.429581,
+    "Bolsonaro": 0.136672,
+    "Lula III": 0.435238
+   }
+  },
+  {
+   "cenario": "Sem o pilar corrupção",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula I",
+    "Lula III",
+    "Dilma I",
+    "Bolsonaro",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 0,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.515944,
+    "Lula II": 0.614918,
+    "Dilma I": 0.135846,
+    "Dilma II": -1.296554,
+    "Temer": -0.474881,
+    "Bolsonaro": 0.115299,
+    "Lula III": 0.444593
+   }
+  },
+  {
+   "cenario": "Corrupção com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 2,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.205729,
+    "Lula II": 0.803909,
+    "Dilma I": -0.035048,
+    "Dilma II": -1.230745,
+    "Temer": -0.420514,
+    "Bolsonaro": 0.162736,
+    "Lula III": 0.559069
+   }
+  },
+  {
+   "cenario": "Sem o pilar saúde e educação",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 0,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.318663,
+    "Lula II": 0.672167,
+    "Dilma I": 0.030067,
+    "Dilma II": -1.275548,
+    "Temer": -0.366853,
+    "Bolsonaro": 0.167886,
+    "Lula III": 0.453618
+   }
+  },
+  {
+   "cenario": "Saúde e educação com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 2,
+    "poder_compra": 1,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.367141,
+    "Lula II": 0.757069,
+    "Dilma I": 0.051499,
+    "Dilma II": -1.247931,
+    "Temer": -0.508901,
+    "Bolsonaro": 0.11971,
+    "Lula III": 0.551685
+   }
+  },
+  {
+   "cenario": "Sem o pilar poder de compra",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Bolsonaro",
+    "Lula I",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 0,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.171121,
+    "Lula II": 0.763445,
+    "Dilma I": 0.057352,
+    "Dilma II": -1.434395,
+    "Temer": -0.359989,
+    "Bolsonaro": 0.300601,
+    "Lula III": 0.557031
+   }
+  },
+  {
+   "cenario": "Poder de compra com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula I",
+    "Lula III",
+    "Dilma I",
+    "Bolsonaro",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 2,
+    "seguranca": 1
+   },
+   "totais": {
+    "Lula I": 0.487857,
+    "Lula II": 0.682387,
+    "Dilma I": 0.029174,
+    "Dilma II": -1.117966,
+    "Temer": -0.514516,
+    "Bolsonaro": 0.011125,
+    "Lula III": 0.467074
+   }
+  },
+  {
+   "cenario": "Sem o pilar segurança",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Dilma I",
+    "Bolsonaro",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 0
+   },
+   "totais": {
+    "Lula I": 0.398642,
+    "Lula II": 0.896274,
+    "Dilma I": 0.230483,
+    "Dilma II": -1.387139,
+    "Temer": -0.529324,
+    "Bolsonaro": -0.023193,
+    "Lula III": 0.469422
+   }
+  },
+  {
+   "cenario": "Segurança com peso 2x",
+   "grupo": "peso",
+   "ordem": [
+    "Lula II",
+    "Lula III",
+    "Lula I",
+    "Bolsonaro",
+    "Dilma I",
+    "Temer",
+    "Dilma II"
+   ],
+   "pesos": {
+    "crescimento": 1,
+    "inflacao": 1,
+    "fiscal": 1,
+    "emprego": 1,
+    "social": 1,
+    "estado": 1,
+    "corrupcao": 1,
+    "saude_educacao": 1,
+    "poder_compra": 1,
+    "seguranca": 2
+   },
+   "totais": {
+    "Lula I": 0.301703,
+    "Lula II": 0.573708,
+    "Dilma I": -0.112478,
+    "Dilma II": -1.15663,
+    "Temer": -0.375969,
+    "Bolsonaro": 0.276047,
+    "Lula III": 0.538755
+   }
+  }
+ ],
+ "sorteio_pesos": {
+  "n": 20000,
+  "semente": 2026,
+  "frequencia": {
+   "Lula I": [
+    10.14,
+    19.86,
+    35.44,
+    24.61,
+    8.67,
+    1.28,
+    0.0
+   ],
+   "Lula II": [
+    72.88,
+    17.76,
+    6.95,
+    2.3,
+    0.11,
+    0.0,
+    0.0
+   ],
+   "Dilma I": [
+    0.0,
+    3.5,
+    9.25,
+    37.13,
+    41.96,
+    7.78,
+    0.38
+   ],
+   "Dilma II": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.18,
+    1.54,
+    98.28
+   ],
+   "Temer": [
+    0.0,
+    0.0,
+    0.14,
+    1.62,
+    8.05,
+    88.85,
+    1.33
+   ],
+   "Bolsonaro": [
+    2.35,
+    4.75,
+    22.65,
+    29.07,
+    40.62,
+    0.56,
+    0.01
+   ],
+   "Lula III": [
+    14.62,
+    54.13,
+    25.56,
+    5.27,
+    0.41,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "faixas": {
+  "topo": [],
+  "meio": [
+   "Lula I",
+   "Lula II",
+   "Dilma I",
+   "Temer",
+   "Bolsonaro",
+   "Lula III"
+  ],
+  "base": [
+   "Dilma II"
+  ],
+  "estavel": {
+   "Dilma II": {
+    "posicao": 7,
+    "pct_sorteio": 98.28,
+    "cenarios": 29,
+    "de": 29
+   }
+  },
+  "limiar": 90,
+  "folga": 1
+ },
+ "series": {
+  "pib_pc": {
+   "series": [
+    {
+     "nome": "Crescimento da renda por pessoa (%)",
+     "pontos": [
+      [
+       2003,
+       -0.1
+      ],
+      [
+       2004,
+       4.6
+      ],
+      [
+       2005,
+       2.1
+      ],
+      [
+       2006,
+       2.8
+      ],
+      [
+       2007,
+       5.0
+      ],
+      [
+       2008,
+       4.1
+      ],
+      [
+       2009,
+       -1.1
+      ],
+      [
+       2010,
+       6.7
+      ],
+      [
+       2011,
+       3.2
+      ],
+      [
+       2012,
+       1.1
+      ],
+      [
+       2013,
+       2.2
+      ],
+      [
+       2014,
+       -0.3
+      ],
+      [
+       2015,
+       -4.3
+      ],
+      [
+       2016,
+       -4.0
+      ],
+      [
+       2017,
+       0.7
+      ],
+      [
+       2018,
+       1.1
+      ],
+      [
+       2019,
+       0.6
+      ],
+      [
+       2020,
+       -3.9
+      ],
+      [
+       2021,
+       4.3
+      ],
+      [
+       2022,
+       2.6
+      ],
+      [
+       2023,
+       2.8
+      ],
+      [
+       2024,
+       3.0
+      ],
+      [
+       2025,
+       1.9
+      ]
+     ]
+    }
+   ]
+  },
+  "inflacao_meta": {
+   "series": [
+    {
+     "nome": "Inflação no ano, IPCA (%)",
+     "pontos": [
+      [
+       2003,
+       9.3
+      ],
+      [
+       2004,
+       7.601
+      ],
+      [
+       2005,
+       5.69
+      ],
+      [
+       2006,
+       3.142
+      ],
+      [
+       2007,
+       4.457
+      ],
+      [
+       2008,
+       5.902
+      ],
+      [
+       2009,
+       4.312
+      ],
+      [
+       2010,
+       5.909
+      ],
+      [
+       2011,
+       6.503
+      ],
+      [
+       2012,
+       5.839
+      ],
+      [
+       2013,
+       5.911
+      ],
+      [
+       2014,
+       6.408
+      ],
+      [
+       2015,
+       10.673
+      ],
+      [
+       2016,
+       6.288
+      ],
+      [
+       2017,
+       2.947
+      ],
+      [
+       2018,
+       3.745
+      ],
+      [
+       2019,
+       4.306
+      ],
+      [
+       2020,
+       4.517
+      ],
+      [
+       2021,
+       10.061
+      ],
+      [
+       2022,
+       5.785
+      ],
+      [
+       2023,
+       4.621
+      ],
+      [
+       2024,
+       4.831
+      ],
+      [
+       2025,
+       4.264
+      ]
+     ]
+    },
+    {
+     "nome": "Meta de inflação (%)",
+     "pontos": [
+      [
+       2003,
+       4.0
+      ],
+      [
+       2004,
+       5.5
+      ],
+      [
+       2005,
+       4.5
+      ],
+      [
+       2006,
+       4.5
+      ],
+      [
+       2007,
+       4.5
+      ],
+      [
+       2008,
+       4.5
+      ],
+      [
+       2009,
+       4.5
+      ],
+      [
+       2010,
+       4.5
+      ],
+      [
+       2011,
+       4.5
+      ],
+      [
+       2012,
+       4.5
+      ],
+      [
+       2013,
+       4.5
+      ],
+      [
+       2014,
+       4.5
+      ],
+      [
+       2015,
+       4.5
+      ],
+      [
+       2016,
+       4.5
+      ],
+      [
+       2017,
+       4.5
+      ],
+      [
+       2018,
+       4.5
+      ],
+      [
+       2019,
+       4.25
+      ],
+      [
+       2020,
+       4.0
+      ],
+      [
+       2021,
+       3.75
+      ],
+      [
+       2022,
+       3.5
+      ],
+      [
+       2023,
+       3.25
+      ],
+      [
+       2024,
+       3.0
+      ],
+      [
+       2025,
+       3.0
+      ]
+     ]
+    }
+   ]
+  },
+  "divida_bruta": {
+   "series": [
+    {
+     "nome": "Dívida bruta, % do PIB (forma antiga, até 2008)",
+     "pontos": [
+      [
+       2002,
+       76.1
+      ],
+      [
+       2003,
+       71.51
+      ],
+      [
+       2004,
+       68.03
+      ],
+      [
+       2005,
+       66.97
+      ],
+      [
+       2006,
+       64.6
+      ],
+      [
+       2007,
+       63.02
+      ],
+      [
+       2008,
+       61.42
+      ]
+     ]
+    },
+    {
+     "nome": "Dívida bruta, % do PIB (forma atual, desde 2006)",
+     "pontos": [
+      [
+       2006,
+       55.48
+      ],
+      [
+       2007,
+       56.72
+      ],
+      [
+       2008,
+       55.98
+      ],
+      [
+       2009,
+       59.21
+      ],
+      [
+       2010,
+       51.77
+      ],
+      [
+       2011,
+       51.27
+      ],
+      [
+       2012,
+       53.67
+      ],
+      [
+       2013,
+       51.54
+      ],
+      [
+       2014,
+       56.28
+      ],
+      [
+       2015,
+       65.5
+      ],
+      [
+       2016,
+       69.84
+      ],
+      [
+       2017,
+       73.72
+      ],
+      [
+       2018,
+       75.27
+      ],
+      [
+       2019,
+       74.44
+      ],
+      [
+       2020,
+       86.94
+      ],
+      [
+       2021,
+       77.31
+      ],
+      [
+       2022,
+       71.68
+      ],
+      [
+       2023,
+       73.83
+      ],
+      [
+       2024,
+       76.27
+      ],
+      [
+       2025,
+       78.16
+      ]
+     ]
+    }
+   ]
+  },
+  "primario": {
+   "series": [
+    {
+     "nome": "Resultado antes dos juros, % do PIB (positivo = sobrou)",
+     "pontos": [
+      [
+       2003,
+       3.24
+      ],
+      [
+       2004,
+       3.69
+      ],
+      [
+       2005,
+       3.74
+      ],
+      [
+       2006,
+       3.15
+      ],
+      [
+       2007,
+       3.24
+      ],
+      [
+       2008,
+       3.33
+      ],
+      [
+       2009,
+       1.94
+      ],
+      [
+       2010,
+       2.62
+      ],
+      [
+       2011,
+       2.94
+      ],
+      [
+       2012,
+       2.18
+      ],
+      [
+       2013,
+       1.71
+      ],
+      [
+       2014,
+       -0.56
+      ],
+      [
+       2015,
+       -1.86
+      ],
+      [
+       2016,
+       -2.48
+      ],
+      [
+       2017,
+       -1.68
+      ],
+      [
+       2018,
+       -1.55
+      ],
+      [
+       2019,
+       -0.84
+      ],
+      [
+       2020,
+       -9.24
+      ],
+      [
+       2021,
+       0.72
+      ],
+      [
+       2022,
+       1.25
+      ],
+      [
+       2023,
+       -2.28
+      ],
+      [
+       2024,
+       -0.4
+      ],
+      [
+       2025,
+       -0.43
+      ]
+     ]
+    }
+   ]
+  },
+  "desemprego": {
+   "series": [
+    {
+     "nome": "Desemprego, estimativa da OIT (%)",
+     "pontos": [
+      [
+       2002,
+       10.641
+      ],
+      [
+       2003,
+       11.168
+      ],
+      [
+       2004,
+       10.072
+      ],
+      [
+       2005,
+       10.551
+      ],
+      [
+       2006,
+       9.692
+      ],
+      [
+       2007,
+       9.28
+      ],
+      [
+       2008,
+       8.268
+      ],
+      [
+       2009,
+       9.419
+      ],
+      [
+       2010,
+       8.42
+      ],
+      [
+       2011,
+       7.578
+      ],
+      [
+       2012,
+       7.251
+      ],
+      [
+       2013,
+       7.071
+      ],
+      [
+       2014,
+       6.755
+      ],
+      [
+       2015,
+       8.538
+      ],
+      [
+       2016,
+       11.58
+      ],
+      [
+       2017,
+       12.792
+      ],
+      [
+       2018,
+       12.329
+      ],
+      [
+       2019,
+       11.936
+      ],
+      [
+       2020,
+       13.697
+      ],
+      [
+       2021,
+       13.158
+      ],
+      [
+       2022,
+       9.231
+      ],
+      [
+       2023,
+       7.947
+      ],
+      [
+       2024,
+       6.801
+      ],
+      [
+       2025,
+       5.97
+      ]
+     ]
+    },
+    {
+     "nome": "Desemprego, PNAD Contínua, 4º trimestre (%)",
+     "pontos": [
+      [
+       2012,
+       6.9
+      ],
+      [
+       2013,
+       6.2
+      ],
+      [
+       2014,
+       6.6
+      ],
+      [
+       2015,
+       9.1
+      ],
+      [
+       2016,
+       12.1
+      ],
+      [
+       2017,
+       11.9
+      ],
+      [
+       2018,
+       11.7
+      ],
+      [
+       2019,
+       11.1
+      ],
+      [
+       2020,
+       14.2
+      ],
+      [
+       2021,
+       11.1
+      ],
+      [
+       2022,
+       7.9
+      ],
+      [
+       2023,
+       7.4
+      ],
+      [
+       2024,
+       6.2
+      ],
+      [
+       2025,
+       5.1
+      ]
+     ]
+    }
+   ]
+  },
+  "pobreza": {
+   "series": [
+    {
+     "nome": "Pobreza, % da população",
+     "pontos": [
+      [
+       2002,
+       49.8
+      ],
+      [
+       2003,
+       50.9
+      ],
+      [
+       2004,
+       49.5
+      ],
+      [
+       2005,
+       47.5
+      ],
+      [
+       2006,
+       43.7
+      ],
+      [
+       2007,
+       41.2
+      ],
+      [
+       2008,
+       38.2
+      ],
+      [
+       2009,
+       36.3
+      ],
+      [
+       2011,
+       32.2
+      ],
+      [
+       2012,
+       30.4
+      ],
+      [
+       2013,
+       27.9
+      ],
+      [
+       2014,
+       26.4
+      ],
+      [
+       2015,
+       27.4
+      ],
+      [
+       2016,
+       29.1
+      ],
+      [
+       2017,
+       29.3
+      ],
+      [
+       2018,
+       28.7
+      ],
+      [
+       2019,
+       28.0
+      ],
+      [
+       2020,
+       20.8
+      ],
+      [
+       2021,
+       30.6
+      ],
+      [
+       2022,
+       25.3
+      ],
+      [
+       2023,
+       23.3
+      ],
+      [
+       2024,
+       20.6
+      ]
+     ]
+    }
+   ]
+  },
+  "gini": {
+   "series": [
+    {
+     "nome": "Índice de Gini (0 a 100)",
+     "pontos": [
+      [
+       2002,
+       58.1
+      ],
+      [
+       2003,
+       57.6
+      ],
+      [
+       2004,
+       56.5
+      ],
+      [
+       2005,
+       56.3
+      ],
+      [
+       2006,
+       55.6
+      ],
+      [
+       2007,
+       54.9
+      ],
+      [
+       2008,
+       54.0
+      ],
+      [
+       2009,
+       53.7
+      ],
+      [
+       2011,
+       52.9
+      ],
+      [
+       2012,
+       53.4
+      ],
+      [
+       2013,
+       52.7
+      ],
+      [
+       2014,
+       52.1
+      ],
+      [
+       2015,
+       51.9
+      ],
+      [
+       2016,
+       53.4
+      ],
+      [
+       2017,
+       53.3
+      ],
+      [
+       2018,
+       53.9
+      ],
+      [
+       2019,
+       53.5
+      ],
+      [
+       2020,
+       48.8
+      ],
+      [
+       2021,
+       52.9
+      ],
+      [
+       2022,
+       51.9
+      ],
+      [
+       2023,
+       51.5
+      ],
+      [
+       2024,
+       50.3
+      ]
+     ]
+    }
+   ]
+  },
+  "corrupcao": {
+   "series": [
+    {
+     "nome": "Controle da corrupção, Banco Mundial (−2,5 a +2,5)",
+     "pontos": [
+      [
+       2002,
+       0.096
+      ],
+      [
+       2003,
+       0.053
+      ],
+      [
+       2004,
+       -0.108
+      ],
+      [
+       2005,
+       -0.251
+      ],
+      [
+       2006,
+       -0.219
+      ],
+      [
+       2007,
+       -0.288
+      ],
+      [
+       2008,
+       -0.091
+      ],
+      [
+       2009,
+       -0.037
+      ],
+      [
+       2010,
+       -0.011
+      ],
+      [
+       2011,
+       0.215
+      ],
+      [
+       2012,
+       -0.024
+      ],
+      [
+       2013,
+       -0.076
+      ],
+      [
+       2014,
+       -0.255
+      ],
+      [
+       2015,
+       -0.349
+      ],
+      [
+       2016,
+       -0.335
+      ],
+      [
+       2017,
+       -0.467
+      ],
+      [
+       2018,
+       -0.43
+      ],
+      [
+       2019,
+       -0.372
+      ],
+      [
+       2020,
+       -0.337
+      ],
+      [
+       2021,
+       -0.404
+      ],
+      [
+       2022,
+       -0.457
+      ],
+      [
+       2023,
+       -0.439
+      ],
+      [
+       2024,
+       -0.396
+      ],
+      [
+       2025,
+       -0.381
+      ]
+     ]
+    }
+   ]
+  },
+  "carga": {
+   "series": [
+    {
+     "nome": "Carga tributária, % do PIB (forma antiga, PIB antes de 2015)",
+     "pontos": [
+      [
+       2002,
+       32.06
+      ],
+      [
+       2006,
+       34.25
+      ],
+      [
+       2010,
+       34.13
+      ]
+     ]
+    },
+    {
+     "nome": "Carga tributária, % do PIB (forma atual)",
+     "pontos": [
+      [
+       2010,
+       30.3
+      ],
+      [
+       2011,
+       31.0
+      ],
+      [
+       2012,
+       30.6
+      ],
+      [
+       2013,
+       30.3
+      ],
+      [
+       2014,
+       29.5
+      ],
+      [
+       2015,
+       29.7
+      ],
+      [
+       2016,
+       29.8
+      ],
+      [
+       2017,
+       29.9
+      ],
+      [
+       2018,
+       30.4
+      ],
+      [
+       2019,
+       30.4
+      ],
+      [
+       2020,
+       29.2
+      ],
+      [
+       2021,
+       30.9
+      ],
+      [
+       2022,
+       31.2
+      ],
+      [
+       2023,
+       30.3
+      ],
+      [
+       2024,
+       32.2
+      ],
+      [
+       2025,
+       32.4
+      ]
+     ]
+    }
+   ]
+  },
+  "despesa": {
+   "series": [
+    {
+     "nome": "Gasto do governo federal, % do PIB (um ponto por mandato)",
+     "pontos": [
+      [
+       2002.9166666666667,
+       15.9
+      ],
+      [
+       2006.9166666666667,
+       16.8
+      ],
+      [
+       2010.9166666666667,
+       18.2
+      ],
+      [
+       2014.9166666666667,
+       18.1
+      ],
+      [
+       2016.25,
+       19.9
+      ],
+      [
+       2018.9166666666667,
+       19.3
+      ],
+      [
+       2022.9166666666667,
+       18.0
+      ],
+      [
+       2026.75,
+       19.2
+      ]
+     ]
+    }
+   ]
+  },
+  "produtividade": {
+   "series": [
+    {
+     "nome": "Produção por pessoa ocupada (dólares de 2021, ajustados)",
+     "pontos": [
+      [
+       2002,
+       33447.3
+      ],
+      [
+       2003,
+       33405.5
+      ],
+      [
+       2004,
+       34011.6
+      ],
+      [
+       2005,
+       34309.3
+      ],
+      [
+       2006,
+       34900.0
+      ],
+      [
+       2007,
+       36462.8
+      ],
+      [
+       2008,
+       37362.3
+      ],
+      [
+       2009,
+       37086.5
+      ],
+      [
+       2010,
+       39602.8
+      ],
+      [
+       2011,
+       41005.3
+      ],
+      [
+       2012,
+       41343.6
+      ],
+      [
+       2013,
+       41958.3
+      ],
+      [
+       2014,
+       41620.5
+      ],
+      [
+       2015,
+       40241.4
+      ],
+      [
+       2016,
+       39749.3
+      ],
+      [
+       2017,
+       40207.0
+      ],
+      [
+       2018,
+       40287.8
+      ],
+      [
+       2019,
+       39945.5
+      ],
+      [
+       2020,
+       41893.3
+      ],
+      [
+       2021,
+       41904.8
+      ],
+      [
+       2022,
+       40322.9
+      ],
+      [
+       2023,
+       41147.7
+      ],
+      [
+       2024,
+       41441.0
+      ],
+      [
+       2025,
+       41840.0
+      ]
+     ]
+    }
+   ]
+  },
+  "investimento": {
+   "series": [
+    {
+     "nome": "Investimento, % do PIB",
+     "pontos": [
+      [
+       2003,
+       16.6
+      ],
+      [
+       2004,
+       17.32
+      ],
+      [
+       2005,
+       17.06
+      ],
+      [
+       2006,
+       17.21
+      ],
+      [
+       2007,
+       18.0
+      ],
+      [
+       2008,
+       19.39
+      ],
+      [
+       2009,
+       19.1
+      ],
+      [
+       2010,
+       20.53
+      ],
+      [
+       2011,
+       20.61
+      ],
+      [
+       2012,
+       20.72
+      ],
+      [
+       2013,
+       20.91
+      ],
+      [
+       2014,
+       19.87
+      ],
+      [
+       2015,
+       17.84
+      ],
+      [
+       2016,
+       15.52
+      ],
+      [
+       2017,
+       14.56
+      ],
+      [
+       2018,
+       15.1
+      ],
+      [
+       2019,
+       15.47
+      ],
+      [
+       2020,
+       16.56
+      ],
+      [
+       2021,
+       17.92
+      ],
+      [
+       2022,
+       17.8
+      ],
+      [
+       2023,
+       16.41
+      ],
+      [
+       2024,
+       16.91
+      ],
+      [
+       2025,
+       16.84
+      ]
+     ]
+    }
+   ]
+  },
+  "gasto_educacao": {
+   "series": [
+    {
+     "nome": "Gasto público em educação, % do PIB",
+     "pontos": [
+      [
+       2002,
+       3.75
+      ],
+      [
+       2004,
+       3.974
+      ],
+      [
+       2005,
+       4.479
+      ],
+      [
+       2006,
+       4.871
+      ],
+      [
+       2007,
+       4.974
+      ],
+      [
+       2008,
+       5.269
+      ],
+      [
+       2009,
+       5.464
+      ],
+      [
+       2010,
+       5.649
+      ],
+      [
+       2011,
+       5.737
+      ],
+      [
+       2012,
+       5.855
+      ],
+      [
+       2013,
+       5.839
+      ],
+      [
+       2014,
+       5.948
+      ],
+      [
+       2015,
+       6.241
+      ],
+      [
+       2016,
+       6.314
+      ],
+      [
+       2017,
+       6.32
+      ],
+      [
+       2018,
+       6.089
+      ],
+      [
+       2019,
+       5.963
+      ],
+      [
+       2020,
+       5.771
+      ],
+      [
+       2021,
+       5.497
+      ],
+      [
+       2022,
+       5.619
+      ]
+     ]
+    }
+   ]
+  },
+  "gasto_saude": {
+   "series": [
+    {
+     "nome": "Gasto público em saúde, % do PIB",
+     "pontos": [
+      [
+       2002,
+       3.686
+      ],
+      [
+       2003,
+       3.51
+      ],
+      [
+       2004,
+       3.467
+      ],
+      [
+       2005,
+       3.345
+      ],
+      [
+       2006,
+       3.541
+      ],
+      [
+       2007,
+       3.485
+      ],
+      [
+       2008,
+       3.504
+      ],
+      [
+       2009,
+       3.707
+      ],
+      [
+       2010,
+       3.577
+      ],
+      [
+       2011,
+       3.466
+      ],
+      [
+       2012,
+       3.355
+      ],
+      [
+       2013,
+       3.551
+      ],
+      [
+       2014,
+       3.699
+      ],
+      [
+       2015,
+       3.854
+      ],
+      [
+       2016,
+       3.948
+      ],
+      [
+       2017,
+       3.953
+      ],
+      [
+       2018,
+       3.889
+      ],
+      [
+       2019,
+       3.917
+      ],
+      [
+       2020,
+       4.172
+      ],
+      [
+       2021,
+       4.307
+      ],
+      [
+       2022,
+       4.26
+      ],
+      [
+       2023,
+       4.294
+      ]
+     ]
+    }
+   ]
+  },
+  "salario_minimo": {
+   "series": []
+  },
+  "homicidios": {
+   "series": [
+    {
+     "nome": "Homicídios por 100 mil habitantes",
+     "pontos": [
+      [
+       2002,
+       27.908
+      ],
+      [
+       2003,
+       28.531
+      ],
+      [
+       2004,
+       26.774
+      ],
+      [
+       2005,
+       26.063
+      ],
+      [
+       2006,
+       26.629
+      ],
+      [
+       2007,
+       25.573
+      ],
+      [
+       2008,
+       26.611
+      ],
+      [
+       2009,
+       27.094
+      ],
+      [
+       2010,
+       27.37
+      ],
+      [
+       2011,
+       27.041
+      ],
+      [
+       2012,
+       28.975
+      ],
+      [
+       2013,
+       28.918
+      ],
+      [
+       2014,
+       30.224
+      ],
+      [
+       2015,
+       29.295
+      ],
+      [
+       2016,
+       30.763
+      ],
+      [
+       2017,
+       32.047
+      ],
+      [
+       2018,
+       28.119
+      ],
+      [
+       2019,
+       21.934
+      ],
+      [
+       2020,
+       23.899
+      ],
+      [
+       2021,
+       22.833
+      ],
+      [
+       2022,
+       22.067
+      ],
+      [
+       2023,
+       21.667
+      ],
+      [
+       2024,
+       20.09
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "contas": {
+  "pib_pc": {
+   "Lula I": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2003",
+      "valor": -0.1,
+      "peso": 1
+     },
+     {
+      "quando": "2004",
+      "valor": 4.6,
+      "peso": 1
+     },
+     {
+      "quando": "2005",
+      "valor": 2.1,
+      "peso": 1
+     },
+     {
+      "quando": "2006",
+      "valor": 2.8,
+      "peso": 1
+     }
+    ]
+   },
+   "Lula II": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2007",
+      "valor": 5.0,
+      "peso": 1
+     },
+     {
+      "quando": "2008",
+      "valor": 4.1,
+      "peso": 1
+     },
+     {
+      "quando": "2009",
+      "valor": -1.1,
+      "peso": 1
+     },
+     {
+      "quando": "2010",
+      "valor": 6.7,
+      "peso": 1
+     }
+    ]
+   },
+   "Dilma I": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2011",
+      "valor": 3.2,
+      "peso": 1
+     },
+     {
+      "quando": "2012",
+      "valor": 1.1,
+      "peso": 1
+     },
+     {
+      "quando": "2013",
+      "valor": 2.2,
+      "peso": 1
+     },
+     {
+      "quando": "2014",
+      "valor": -0.3,
+      "peso": 1
+     }
+    ]
+   },
+   "Dilma II": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2015",
+      "valor": -4.3,
+      "peso": 1
+     },
+     {
+      "quando": "2016",
+      "valor": -4.0,
+      "peso": 0.333333
+     }
+    ]
+   },
+   "Temer": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2016",
+      "valor": -4.0,
+      "peso": 0.666667
+     },
+     {
+      "quando": "2017",
+      "valor": 0.7,
+      "peso": 1
+     },
+     {
+      "quando": "2018",
+      "valor": 1.1,
+      "peso": 1
+     }
+    ]
+   },
+   "Bolsonaro": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2019",
+      "valor": 0.6,
+      "peso": 1
+     },
+     {
+      "quando": "2020",
+      "valor": -3.9,
+      "peso": 1
+     },
+     {
+      "quando": "2021",
+      "valor": 4.3,
+      "peso": 1
+     },
+     {
+      "quando": "2022",
+      "valor": 2.6,
+      "peso": 1
+     }
+    ]
+   },
+   "Lula III": {
+    "tipo": "media_crescimento",
+    "serie": "Crescimento do PIB por pessoa (%)",
+    "itens": [
+     {
+      "quando": "2023",
+      "valor": 2.8,
+      "peso": 1
+     },
+     {
+      "quando": "2024",
+      "valor": 3.0,
+      "peso": 1
+     },
+     {
+      "quando": "2025",
+      "valor": 1.9,
+      "peso": 1
+     }
+    ]
+   }
+  },
+  "inflacao_meta": {
+   "Lula I": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2003",
+      "valor": 9.299949,
+      "meta": 4.0,
+      "peso": 12
+     },
+     {
+      "quando": "2004",
+      "valor": 7.600644,
+      "meta": 5.5,
+      "peso": 12
+     },
+     {
+      "quando": "2005",
+      "valor": 5.689733,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2006",
+      "valor": 3.141775,
+      "meta": 4.5,
+      "peso": 12
+     }
+    ]
+   },
+   "Lula II": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2007",
+      "valor": 4.45733,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2008",
+      "valor": 5.902313,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2009",
+      "valor": 4.312028,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2010",
+      "valor": 5.909068,
+      "meta": 4.5,
+      "peso": 12
+     }
+    ]
+   },
+   "Dilma I": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2011",
+      "valor": 6.503109,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2012",
+      "valor": 5.838569,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2013",
+      "valor": 5.910818,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2014",
+      "valor": 6.407617,
+      "meta": 4.5,
+      "peso": 12
+     }
+    ]
+   },
+   "Dilma II": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2015",
+      "valor": 10.673498,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2016 (4 meses)",
+      "valor": 10.060065,
+      "meta": 4.5,
+      "peso": 4
+     }
+    ]
+   },
+   "Temer": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2016 (8 meses)",
+      "valor": 4.450809,
+      "meta": 4.5,
+      "peso": 8
+     },
+     {
+      "quando": "2017",
+      "valor": 2.94735,
+      "meta": 4.5,
+      "peso": 12
+     },
+     {
+      "quando": "2018",
+      "valor": 3.745482,
+      "meta": 4.5,
+      "peso": 12
+     }
+    ]
+   },
+   "Bolsonaro": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2019",
+      "valor": 4.30604,
+      "meta": 4.25,
+      "peso": 12
+     },
+     {
+      "quando": "2020",
+      "valor": 4.517342,
+      "meta": 4.0,
+      "peso": 12
+     },
+     {
+      "quando": "2021",
+      "valor": 10.061055,
+      "meta": 3.75,
+      "peso": 12
+     },
+     {
+      "quando": "2022",
+      "valor": 5.784842,
+      "meta": 3.5,
+      "peso": 12
+     }
+    ]
+   },
+   "Lula III": {
+    "tipo": "distancia_meta",
+    "serie": "Inflação (IPCA) e meta do ano (%)",
+    "itens": [
+     {
+      "quando": "2023",
+      "valor": 4.621114,
+      "meta": 3.25,
+      "peso": 12
+     },
+     {
+      "quando": "2024",
+      "valor": 4.831296,
+      "meta": 3.0,
+      "peso": 12
+     },
+     {
+      "quando": "2025",
+      "valor": 4.264385,
+      "meta": 3.0,
+      "peso": 12
+     },
+     {
+      "quando": "2026 (11 meses)",
+      "valor": 4.887889,
+      "meta": 3.0,
+      "peso": 11
+     }
+    ]
+   }
+  },
+  "divida_bruta": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2002",
+     "valor": 66.98
+    },
+    "fim": {
+     "quando": "dez/2006",
+     "valor": 55.48
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2006",
+     "valor": 55.48
+    },
+    "fim": {
+     "quando": "dez/2010",
+     "valor": 51.77
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2010",
+     "valor": 51.77
+    },
+    "fim": {
+     "quando": "dez/2014",
+     "valor": 56.28
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "dez/2014",
+     "valor": 56.28
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 66.62
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 66.62
+    },
+    "fim": {
+     "quando": "dez/2018",
+     "valor": 75.27
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2018",
+     "valor": 75.27
+    },
+    "fim": {
+     "quando": "dez/2022",
+     "valor": 71.68
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Dívida bruta do governo (% do PIB)",
+    "anos": 3.833333,
+    "inicio": {
+     "quando": "dez/2022",
+     "valor": 71.68
+    },
+    "fim": {
+     "quando": "out/2026",
+     "valor": 83.28
+    }
+   }
+  },
+  "primario": {
+   "Lula I": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2003",
+      "valor": -3.24,
+      "peso": 12
+     },
+     {
+      "quando": "2004",
+      "valor": -3.69,
+      "peso": 12
+     },
+     {
+      "quando": "2005",
+      "valor": -3.74,
+      "peso": 12
+     },
+     {
+      "quando": "2006",
+      "valor": -3.15,
+      "peso": 12
+     }
+    ]
+   },
+   "Lula II": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2007",
+      "valor": -3.24,
+      "peso": 12
+     },
+     {
+      "quando": "2008",
+      "valor": -3.33,
+      "peso": 12
+     },
+     {
+      "quando": "2009",
+      "valor": -1.94,
+      "peso": 12
+     },
+     {
+      "quando": "2010",
+      "valor": -2.62,
+      "peso": 12
+     }
+    ]
+   },
+   "Dilma I": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2011",
+      "valor": -2.94,
+      "peso": 12
+     },
+     {
+      "quando": "2012",
+      "valor": -2.18,
+      "peso": 12
+     },
+     {
+      "quando": "2013",
+      "valor": -1.71,
+      "peso": 12
+     },
+     {
+      "quando": "2014",
+      "valor": 0.56,
+      "peso": 12
+     }
+    ]
+   },
+   "Dilma II": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2015",
+      "valor": 1.86,
+      "peso": 12
+     },
+     {
+      "quando": "12 meses até abr/2016",
+      "valor": 2.3,
+      "peso": 4
+     }
+    ]
+   },
+   "Temer": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2016",
+      "valor": 2.48,
+      "peso": 8
+     },
+     {
+      "quando": "2017",
+      "valor": 1.68,
+      "peso": 12
+     },
+     {
+      "quando": "2018",
+      "valor": 1.55,
+      "peso": 12
+     }
+    ]
+   },
+   "Bolsonaro": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2019",
+      "valor": 0.84,
+      "peso": 12
+     },
+     {
+      "quando": "2020",
+      "valor": 9.24,
+      "peso": 12
+     },
+     {
+      "quando": "2021",
+      "valor": -0.72,
+      "peso": 12
+     },
+     {
+      "quando": "2022",
+      "valor": -1.25,
+      "peso": 12
+     }
+    ]
+   },
+   "Lula III": {
+    "tipo": "media",
+    "serie": "Resultado antes dos juros em 12 meses (% do PIB)",
+    "itens": [
+     {
+      "quando": "2023",
+      "valor": 2.28,
+      "peso": 12
+     },
+     {
+      "quando": "2024",
+      "valor": 0.4,
+      "peso": 12
+     },
+     {
+      "quando": "2025",
+      "valor": 0.43,
+      "peso": 12
+     },
+     {
+      "quando": "12 meses até out/2026",
+      "valor": 0.4,
+      "peso": 12
+     }
+    ]
+   }
+  },
+  "desemprego": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Desemprego, estimativa da OIT (%)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 10.641
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 9.692
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Desemprego, estimativa da OIT (%)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 9.692
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 8.42
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Desemprego, estimativa da OIT (%)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 8.42
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 6.755
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Desemprego, PNAD Contínua (%)",
+    "anos": 1.25,
+    "inicio": {
+     "quando": "4º tri/2014",
+     "valor": 6.6
+    },
+    "fim": {
+     "quando": "1º tri/2016",
+     "valor": 11.0
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Desemprego, PNAD Contínua (%)",
+    "anos": 2.75,
+    "inicio": {
+     "quando": "1º tri/2016",
+     "valor": 11.0
+    },
+    "fim": {
+     "quando": "4º tri/2018",
+     "valor": 11.7
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Desemprego, PNAD Contínua (%)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "4º tri/2018",
+     "valor": 11.7
+    },
+    "fim": {
+     "quando": "4º tri/2022",
+     "valor": 7.9
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Desemprego, PNAD Contínua (%)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "3º tri/2022",
+     "valor": 8.7
+    },
+    "fim": {
+     "quando": "3º tri/2026",
+     "valor": 5.2
+    }
+   }
+  },
+  "pobreza": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 49.8
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 43.7
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 43.7
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 34.25
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 34.25
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 26.4
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 26.4
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 27.966667,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 27.966667,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 28.7
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 28.7
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 25.3
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Pobreza (% da população)",
+    "anos": 2,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 25.3
+    },
+    "fim": {
+     "quando": "fim de 2024",
+     "valor": 20.6
+    }
+   }
+  },
+  "gini": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 58.1
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 55.6
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 55.6
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 53.3
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 53.3
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 52.1
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 52.1
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 52.4,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 52.4,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 53.9
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 53.9
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 51.9
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Índice de Gini (0 a 100)",
+    "anos": 2,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 51.9
+    },
+    "fim": {
+     "quando": "fim de 2024",
+     "valor": 50.3
+    }
+   }
+  },
+  "corrupcao": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 0.096
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": -0.219
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": -0.219
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": -0.011
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": -0.011
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": -0.255
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": -0.255
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": -0.344333,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": -0.344333,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": -0.43
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": -0.43
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": -0.457
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Controle da corrupção (−2,5 a +2,5)",
+    "anos": 3,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": -0.457
+    },
+    "fim": {
+     "quando": "fim de 2025",
+     "valor": -0.381
+    }
+   }
+  },
+  "homicidios": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 27.907579
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 26.629077
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 26.629077
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 27.369887
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 27.369887
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 30.224136
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 30.224136
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 29.784219,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 29.784219,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 28.119339
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 28.119339
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 22.067325
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Homicídios por 100 mil habitantes",
+    "anos": 2,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 22.067325
+    },
+    "fim": {
+     "quando": "fim de 2024",
+     "valor": 20.089758
+    }
+   }
+  },
+  "carga": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 28.23
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 30.42
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 30.42
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 30.3
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 30.3
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 29.5
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 29.5
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 29.733333,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 29.733333,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 30.4
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 30.4
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 31.2
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Impostos (% do PIB)",
+    "anos": 3,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 31.2
+    },
+    "fim": {
+     "quando": "fim de 2025",
+     "valor": 32.4
+    }
+   }
+  },
+  "despesa": {
+   "Lula I": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2002",
+     "valor": 15.9
+    },
+    "fim": {
+     "quando": "dez/2006",
+     "valor": 16.8
+    }
+   },
+   "Lula II": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2006",
+     "valor": 16.8
+    },
+    "fim": {
+     "quando": "dez/2010",
+     "valor": 18.2
+    }
+   },
+   "Dilma I": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2010",
+     "valor": 18.2
+    },
+    "fim": {
+     "quando": "dez/2014",
+     "valor": 18.1
+    }
+   },
+   "Dilma II": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "dez/2014",
+     "valor": 18.1
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 19.9
+    }
+   },
+   "Temer": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 19.9
+    },
+    "fim": {
+     "quando": "dez/2018",
+     "valor": 19.3
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 4.0,
+    "inicio": {
+     "quando": "dez/2018",
+     "valor": 19.3
+    },
+    "fim": {
+     "quando": "dez/2022",
+     "valor": 18.0
+    }
+   },
+   "Lula III": {
+    "tipo": "variacao",
+    "serie": "Gasto do governo federal em 12 meses (% do PIB)",
+    "anos": 3.833333,
+    "inicio": {
+     "quando": "dez/2022",
+     "valor": 18.0
+    },
+    "fim": {
+     "quando": "out/2026",
+     "valor": 19.2
+    }
+   }
+  },
+  "produtividade": {
+   "Lula I": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 33447.3
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 34900.0
+    }
+   },
+   "Lula II": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 34900.0
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 39602.8
+    }
+   },
+   "Dilma I": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 39602.8
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 41620.5
+    }
+   },
+   "Dilma II": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 1.333333,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 41620.5
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 40076.693449,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 2.666667,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 40076.693449,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 40287.8
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 4,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 40287.8
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 40322.9
+    }
+   },
+   "Lula III": {
+    "tipo": "crescimento",
+    "serie": "Produção por pessoa ocupada (dólares de 2021)",
+    "anos": 3,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 40322.9
+    },
+    "fim": {
+     "quando": "fim de 2025",
+     "valor": 41840.0
+    }
+   }
+  },
+  "investimento": {
+   "Lula I": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2003",
+      "valor": 16.6,
+      "peso": 1
+     },
+     {
+      "quando": "2004",
+      "valor": 17.32,
+      "peso": 1
+     },
+     {
+      "quando": "2005",
+      "valor": 17.06,
+      "peso": 1
+     },
+     {
+      "quando": "2006",
+      "valor": 17.21,
+      "peso": 1
+     }
+    ]
+   },
+   "Lula II": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2007",
+      "valor": 18.0,
+      "peso": 1
+     },
+     {
+      "quando": "2008",
+      "valor": 19.39,
+      "peso": 1
+     },
+     {
+      "quando": "2009",
+      "valor": 19.1,
+      "peso": 1
+     },
+     {
+      "quando": "2010",
+      "valor": 20.53,
+      "peso": 1
+     }
+    ]
+   },
+   "Dilma I": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2011",
+      "valor": 20.61,
+      "peso": 1
+     },
+     {
+      "quando": "2012",
+      "valor": 20.72,
+      "peso": 1
+     },
+     {
+      "quando": "2013",
+      "valor": 20.91,
+      "peso": 1
+     },
+     {
+      "quando": "2014",
+      "valor": 19.87,
+      "peso": 1
+     }
+    ]
+   },
+   "Dilma II": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2015",
+      "valor": 17.84,
+      "peso": 1
+     },
+     {
+      "quando": "2016",
+      "valor": 15.52,
+      "peso": 0.333333
+     }
+    ]
+   },
+   "Temer": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2016",
+      "valor": 15.52,
+      "peso": 0.666667
+     },
+     {
+      "quando": "2017",
+      "valor": 14.56,
+      "peso": 1
+     },
+     {
+      "quando": "2018",
+      "valor": 15.1,
+      "peso": 1
+     }
+    ]
+   },
+   "Bolsonaro": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2019",
+      "valor": 15.47,
+      "peso": 1
+     },
+     {
+      "quando": "2020",
+      "valor": 16.56,
+      "peso": 1
+     },
+     {
+      "quando": "2021",
+      "valor": 17.92,
+      "peso": 1
+     },
+     {
+      "quando": "2022",
+      "valor": 17.8,
+      "peso": 1
+     }
+    ]
+   },
+   "Lula III": {
+    "tipo": "media",
+    "serie": "Investimento (% do PIB)",
+    "itens": [
+     {
+      "quando": "2023",
+      "valor": 16.41,
+      "peso": 1
+     },
+     {
+      "quando": "2024",
+      "valor": 16.91,
+      "peso": 1
+     },
+     {
+      "quando": "2025",
+      "valor": 16.84,
+      "peso": 1
+     }
+    ]
+   }
+  },
+  "gasto_educacao": {
+   "Lula I": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 9.677118,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 3.75
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 4.871
+    }
+   },
+   "Lula II": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 15.345522,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 4.871
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 5.649
+    }
+   },
+   "Dilma I": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 6.310683,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 5.649
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 5.948
+    }
+   },
+   "Dilma II": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 1.333333,
+    "economia_cresceu": -5.593402,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 5.948
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 6.265333,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 2.666667,
+    "economia_cresceu": -0.925601,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 6.265333,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 6.089
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "real",
+    "serie": "Gasto público em educação (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 3.45537,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 6.089
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 5.619
+    }
+   }
+  },
+  "gasto_saude": {
+   "Lula I": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 9.677118,
+    "inicio": {
+     "quando": "fim de 2002",
+     "valor": 3.686
+    },
+    "fim": {
+     "quando": "fim de 2006",
+     "valor": 3.541
+    }
+   },
+   "Lula II": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 15.345522,
+    "inicio": {
+     "quando": "fim de 2006",
+     "valor": 3.541
+    },
+    "fim": {
+     "quando": "fim de 2010",
+     "valor": 3.577
+    }
+   },
+   "Dilma I": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 6.310683,
+    "inicio": {
+     "quando": "fim de 2010",
+     "valor": 3.577
+    },
+    "fim": {
+     "quando": "fim de 2014",
+     "valor": 3.699
+    }
+   },
+   "Dilma II": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 1.333333,
+    "economia_cresceu": -5.593402,
+    "inicio": {
+     "quando": "fim de 2014",
+     "valor": 3.699
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 3.885333,
+     "estimado": true
+    }
+   },
+   "Temer": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 2.666667,
+    "economia_cresceu": -0.925601,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 3.885333,
+     "estimado": true
+    },
+    "fim": {
+     "quando": "fim de 2018",
+     "valor": 3.889
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 4,
+    "economia_cresceu": 3.45537,
+    "inicio": {
+     "quando": "fim de 2018",
+     "valor": 3.889
+    },
+    "fim": {
+     "quando": "fim de 2022",
+     "valor": 4.26
+    }
+   },
+   "Lula III": {
+    "tipo": "real",
+    "serie": "Gasto público em saúde (% do PIB)",
+    "anos": 1,
+    "economia_cresceu": 2.8,
+    "inicio": {
+     "quando": "fim de 2022",
+     "valor": 4.26
+    },
+    "fim": {
+     "quando": "fim de 2023",
+     "valor": 4.294
+    }
+   }
+  },
+  "salario_minimo": {
+   "Lula I": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 4.0,
+    "inflacao": 26.529543,
+    "inicio": {
+     "quando": "dez/2002",
+     "valor": 200
+    },
+    "fim": {
+     "quando": "dez/2006",
+     "valor": 350
+    }
+   },
+   "Lula II": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 4.0,
+    "inflacao": 24.114559,
+    "inicio": {
+     "quando": "dez/2006",
+     "valor": 350
+    },
+    "fim": {
+     "quando": "dez/2010",
+     "valor": 510
+    }
+   },
+   "Dilma I": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 4.0,
+    "inflacao": 26.327814,
+    "inicio": {
+     "quando": "dez/2010",
+     "valor": 510
+    },
+    "fim": {
+     "quando": "dez/2014",
+     "valor": 724
+    }
+   },
+   "Dilma II": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 1.333333,
+    "inflacao": 15.264252,
+    "inicio": {
+     "quando": "dez/2014",
+     "valor": 724
+    },
+    "fim": {
+     "quando": "abr/2016",
+     "valor": 880
+    }
+   },
+   "Temer": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 2.666667,
+    "inflacao": 8.62537,
+    "inicio": {
+     "quando": "abr/2016",
+     "valor": 880
+    },
+    "fim": {
+     "quando": "dez/2018",
+     "valor": 954
+    }
+   },
+   "Bolsonaro": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 4.0,
+    "inflacao": 28.566729,
+    "inicio": {
+     "quando": "dez/2018",
+     "valor": 954
+    },
+    "fim": {
+     "quando": "dez/2022",
+     "valor": 1212
+    }
+   },
+   "Lula III": {
+    "tipo": "salario",
+    "serie": "Salário mínimo (R$) e inflação (INPC)",
+    "anos": 3.833333,
+    "inflacao": 17.674847,
+    "inicio": {
+     "quando": "dez/2022",
+     "valor": 1212
+    },
+    "fim": {
+     "quando": "out/2026",
+     "valor": 1621
+    }
+   }
+  }
+ },
+ "fontes": [
+  {
+   "serie": "bcb_433",
+   "descricao": "IPCA, variação mensal (%)",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_188",
+   "descricao": "INPC, variação mensal (%)",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.188/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_1619",
+   "descricao": "Salário mínimo nominal (R$)",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_13762",
+   "descricao": "Dívida bruta do governo geral (% PIB), metodologia atual",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_4537",
+   "descricao": "Dívida bruta do governo geral (% PIB), metodologia até 2007",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4537/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_4513",
+   "descricao": "Dívida líquida do setor público (% PIB)",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4513/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "bcb_5793",
+   "descricao": "NFSP primário, 12 meses (% PIB; positivo = déficit)",
+   "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados?formato=json",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SL.UEM.TOTL.ZS",
+   "descricao": "Desemprego, estimativa OIT (%) — usada de Lula I a Dilma I (até 2014)",
+   "link": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SI.POV.GINI",
+   "descricao": "Gini (Banco Mundial, microdados PNAD/PNADC)",
+   "link": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SI.POV.UMIC",
+   "descricao": "Pobreza a US$ 8,30/dia PPC 2021 (%)",
+   "link": "https://data.worldbank.org/indicator/SI.POV.UMIC?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SL.GDP.PCAP.EM.KD",
+   "descricao": "PIB por pessoa ocupada (OIT, PPC 2021)",
+   "link": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_NE.GDI.FTOT.ZS",
+   "descricao": "Formação bruta de capital fixo (% PIB)",
+   "link": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SE.XPD.TOTL.GD.ZS",
+   "descricao": "Gasto público em educação (% PIB), INEP/UNESCO",
+   "link": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SH.XPD.GHED.GD.ZS",
+   "descricao": "Gasto público em saúde (% PIB), OMS",
+   "link": "https://data.worldbank.org/indicator/SH.XPD.GHED.GD.ZS?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_GOV_WGI_CC.EST",
+   "descricao": "Controle da Corrupção (WGI, estimativa)",
+   "link": "https://data.worldbank.org/indicator/GOV_WGI_CC.EST?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "wb_SP.POP.TOTL",
+   "descricao": "População (Banco Mundial, a partir das estimativas do IBGE e da ONU)",
+   "link": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "ibge_pibpc",
+   "descricao": "PIB per capita, variação em volume (%) — tabela 6784",
+   "link": "https://sidra.ibge.gov.br/tabela/6784",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "ibge_4099",
+   "descricao": "Taxa de desocupação trimestral, PNAD Contínua (%) — tabela 4099",
+   "link": "https://sidra.ibge.gov.br/tabela/4099",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  },
+  {
+   "serie": "ibge_7435",
+   "descricao": "Gini do rendimento domiciliar per capita — tabela 7435",
+   "link": "https://sidra.ibge.gov.br/tabela/7435",
+   "extraida_em": "sessão de 16/12/2026 (valores lidos durante a análise)"
+  }
+ ],
+ "manuais": [
+  {
+   "serie": "metas_cmn",
+   "fonte": "Conselho Monetário Nacional / Banco Central, histórico de metas"
+  },
+  {
+   "serie": "carga_antiga",
+   "fonte": "Receita Federal, via TCU (Contas do Governo 2010, ficha 3.1) — PIB antigo"
+  },
+  {
+   "serie": "carga_tesouro",
+   "fonte": "Tesouro Nacional, Boletim da Carga Tributária Bruta do Governo Geral 2025 (série revisada)"
+  },
+  {
+   "serie": "despesa_gc",
+   "fonte": "Tesouro, Resultado do Tesouro Nacional, série 10.03.1 (12 meses/PIB). ATENÇÃO: lido de republicação (ValorFinal); conferir na planilha oficial do RTN"
+  },
+  {
+   "serie": "pibpc_trimestral",
+   "fonte": "IBGE, Contas Nacionais Trimestrais (03/03/2026): PIB per capita 2025 +1,9%. Usado só se a tabela anual 6784 ainda não tiver o ano"
+  },
+  {
+   "serie": "salario_minimo_decretos",
+   "fonte": "Leis e decretos do salário mínimo (valor vigente em dezembro). Só completam a série SGS 1619 quando falta o mês (o cache tem poucos pontos)"
+  },
+  {
+   "serie": "precatorios_2023",
+   "fonte": "Banco Central, nota de estatísticas fiscais de fev/2024: R$ 92,4 bi ≈ 0,85% do PIB"
+  }
+ ],
+ "avisos": [
+  "Carga tributária (defasagem de 1 ano): sem o dado exato de que a janela precisa; fica de fora para Lula I, Lula II",
+  "Despesa do governo central (defasagem de 1 ano): sem o dado exato de que a janela precisa; fica de fora para todos os mandatos",
+  "Despesa do governo central (p.p./ano): sem dado anual para tirar [2020, 2021] de Bolsonaro; mantido o mandato inteiro",
+  "Despesa do governo central (p.p./ano): sem dado anual para tirar [2020] de Bolsonaro; mantido o mandato inteiro",
+  "Despesa do governo central: 12/2015 interpolado entre 12/2014 e 04/2016",
+  "Despesa do governo central: 12/2016 interpolado entre 04/2016 e 12/2018",
+  "Dívida bruta: 04/2017 interpolado entre 12/2016 e 12/2017",
+  "Gasto em educação (defasagem de 1 ano): sem o dado exato de que a janela precisa; fica de fora para Bolsonaro",
+  "Gasto em educação: 2003 sem dado; usada a média de 2002 e 2004",
+  "Lula III: pilar Saúde e educação sem nenhum indicador; fica fora da média desse mandato",
+  "Resultado primário: 04/2017 interpolado entre 12/2016 e 12/2017",
+  "Série de mortes de causa indeterminada (SIM) indisponível: cenário que as soma aos homicídios não foi calculado"
+ ]
+}

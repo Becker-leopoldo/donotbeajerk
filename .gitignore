@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+app/dist/
+dados_brutos/*
+!dados_brutos/.gitkeep
+/*.png
+*.zip
+.env
+.env.*

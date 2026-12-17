@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sem conexão · Mandatos em Números</title>
+        <style>
+            :root { color-scheme: light dark; }
+            body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #f5f5f4; color: #171717; }
+            main { max-width: 26rem; margin: 1rem; padding: 1.5rem; background: #fff; border: 1px solid #d4d4d4; border-radius: 0.75rem; }
+            h1 { font-size: 1.25rem; margin: 0.75rem 0 0.5rem; }
+            p { line-height: 1.5; margin: 0 0 1rem; }
+            button { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 0.5rem; background: #171717; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+            button:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+            @media (prefers-color-scheme: dark) {
+                body { background: #0a0a0a; color: #f5f5f5; }
+                main { background: #171717; border-color: #333; }
+                button { background: #f5f5f5; color: #0a0a0a; }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img src="/favicon.svg" alt="" width="40" height="40" />
+            <h1>Você está sem internet</h1>
+            <p>Este painel busca os dados oficiais a cada abertura para nunca mostrar números desatualizados. Conecte-se e toque em "Tentar de novo".</p>
+            <button type="button" id="tentar">Tentar de novo</button>
+            <script src="/offline.js"></script>
+        </main>
+    </body>
+</html>

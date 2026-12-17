@@ -1,0 +1,24 @@
+services:
+  calculo:
+    build: .
+    container_name: ranking-mandatos-calculo
+    environment:
+      MODO: ${MODO:-offline}
+    volumes:
+      - ./saida:/app/saida
+      - ./dados_brutos:/app/dados_brutos
+
+  web:
+    build: ./app
+    container_name: ranking-mandatos-web
+    depends_on:
+      calculo:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8170:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./saida:/srv/saida:ro
+      - ./ranking_mandatos.py:/srv/codigo/ranking_mandatos.py:ro
