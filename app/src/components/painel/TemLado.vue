@@ -28,7 +28,7 @@ function acusar(l: Lado): void {
 </script>
 
 <template>
-    <section aria-labelledby="titulo-tem-lado" class="rounded-xl border border-linha bg-cartao p-4">
+    <section aria-labelledby="titulo-tem-lado" class="rounded-2xl border border-linha bg-cartao p-4">
         <h2 id="titulo-tem-lado" class="text-lg font-semibold">Esse app tem lado?</h2>
         <p class="mt-1 max-w-prose text-[15px]">Tem gente que vê o resultado e já decide. Qual destas frases você ouviu (ou pensou)?</p>
         <div class="mt-3 grid gap-2 sm:grid-cols-2">

@@ -45,7 +45,7 @@ watch(
                 </p>
             </header>
 
-            <section aria-label="Quadro dos temas por mandato" class="rounded-xl border border-linha bg-cartao p-3 md:p-4">
+            <section aria-label="Quadro dos temas por mandato" class="rounded-2xl border border-linha bg-cartao p-3 md:p-4">
                 <QuadroMandatos :dados="dados" />
             </section>
 
@@ -57,14 +57,14 @@ watch(
             <RouterLink
                 to="/teste"
                 data-tutorial="perfis-inicio"
-                class="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-texto bg-cartao px-4 py-3 font-semibold hover:bg-fundo"
+                class="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-texto bg-cartao px-4 py-3 font-semibold hover:bg-fundo"
             >
                 <span>Veja o quadro com as prioridades de quem pensa como você</span>
                 <ChevronRight class="size-5 shrink-0" aria-hidden="true" />
             </RouterLink>
 
 
-            <details class="group rounded-xl border border-linha bg-cartao" data-entenda-melhor>
+            <details class="group rounded-2xl border border-linha bg-cartao" data-entenda-melhor>
                 <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 p-4 font-semibold">
                     <span>Entenda melhor: a régua da nota, quem fica no topo e o que este painel não mede</span>
                     <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />

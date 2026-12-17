@@ -1,18 +1,18 @@
 <script setup lang="ts">
 /**
  * Quadro do Início: os 10 temas × os 7 mandatos numa olhada só. Cada quadradinho compara o mandato
- * com a média dos 7 naquele tema e diz isso em palavras (Simples) ou com a nota (Analista); a cor e o
+ * com a média dos 7 naquele tema e diz isso em palavras; a cor e o
  * símbolo repetem a mesma informação, para ninguém depender só da cor. Tocar leva ao tema.
  * Mandato curto ou em andamento leva *; tema em que "a favor" é escolha de valor leva ◆.
  * No celular, o nome do tema fica numa linha e os 7 quadradinhos logo abaixo, com os nomes dos
  * mandatos fixos no alto ao rolar: cabe em 360 px.
  */
 import { RouterLink } from 'vue-router';
+import IconeTema from './IconeTema.vue';
 import type { Dados, Mandato } from '@/types';
-import { PILARES } from '@/conteudo/textos';
+import { PILARES, selosDoTema } from '@/conteudo/textos';
 import { slug } from '@/lib/dados';
-import { comSinal, faixaDaNota, notaEmPalavras, periodo, simbolo, type Faixa } from '@/lib/formato';
-import { leitura } from '@/lib/modo';
+import { faixaDaNota, notaEmPalavras, periodo, simbolo, type Faixa } from '@/lib/formato';
 
 const props = defineProps<{ dados: Dados }>();
 
@@ -24,6 +24,14 @@ const TOM: Record<Faixa, string> = {
     'bem-acima': 'bg-azul-2 text-sobre-forte',
 };
 const PALAVRA: Record<Faixa, string> = { 'bem-abaixo': 'abaixo', abaixo: 'abaixo', perto: 'média', acima: 'acima', 'bem-acima': 'acima' };
+
+const LEGENDA = [
+    { simbolo: '▲▲', texto: 'bem acima', tom: TOM['bem-acima'] },
+    { simbolo: '▲', texto: 'acima', tom: TOM.acima },
+    { simbolo: '●', texto: 'na média', tom: TOM.perto },
+    { simbolo: '▼', texto: 'abaixo', tom: TOM.abaixo },
+    { simbolo: '▼▼', texto: 'bem abaixo', tom: TOM['bem-abaixo'] },
+];
 
 interface Linha {
     id: string;
@@ -39,7 +47,7 @@ const linhas = (d: Dados): Linha[] => [
         curto: PILARES[p.id]?.curto ?? p.pilar,
         nome: PILARES[p.id]?.nome ?? p.pilar,
         link: `/temas/${p.id}`,
-        escolha: (PILARES[p.id]?.selos ?? []).includes('escolha'),
+        escolha: selosDoTema(p.id, p.indicadores).some((x) => x.selo === 'escolha'),
         valores: p.valores,
     })),
     { id: 'geral', curto: 'No geral', nome: 'Nota geral (média dos 10 temas)', link: '/mandatos', escolha: false, valores: d.total },
@@ -58,7 +66,7 @@ const tom = (v: number | null | undefined) => {
 const conteudo = (v: number | null | undefined) => {
     const f = faixa(v);
     if (!f) return { simbolo: '–', texto: 'sem dado' };
-    return { simbolo: simbolo(v ?? null), texto: leitura.modo === 'analista' ? comSinal(v, 1) : PALAVRA[f] };
+    return { simbolo: simbolo(v ?? null), texto: PALAVRA[f] };
 };
 const rotulo = (m: Mandato, l: Linha) =>
     `${m.mandato}${curto(m) ? ` (${m.em_andamento ? 'em andamento' : `${m.meses} meses`})` : ''}, ${l.nome}: ${notaEmPalavras(l.valores[m.mandato] ?? null)}. Abrir o tema.`;
@@ -67,10 +75,10 @@ const rotulo = (m: Mandato, l: Linha) =>
 <template>
     <figure class="m-0" data-tutorial="quadro">
         <ul class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm" data-quadro-legenda aria-label="Como ler as cores">
-            <li class="flex items-center gap-1.5"><span class="inline-block size-4 rounded bg-azul-2" aria-hidden="true" /> ▲ acima da média dos 7</li>
-            <li class="flex items-center gap-1.5"><span class="inline-block size-4 rounded bg-perto" aria-hidden="true" /> ● na média</li>
-            <li class="flex items-center gap-1.5"><span class="inline-block size-4 rounded bg-laranja-2" aria-hidden="true" /> ▼ abaixo da média</li>
-            <li class="w-full text-suave">▲▲ e ▼▼: bem longe da média. O nome do tema diz o que conta a favor.</li>
+            <li v-for="t in LEGENDA" :key="t.texto" data-tom class="flex items-center gap-1.5 rounded-xl px-2 py-1" :class="t.tom">
+                {{ t.simbolo }} {{ t.texto }}
+            </li>
+            <li class="w-full text-suave">Comparado com a média dos 7 mandatos. O nome do tema diz o que conta a favor.</li>
         </ul>
 
         <!-- celular: tema numa linha, 7 quadradinhos embaixo; nomes dos mandatos fixos no alto -->
@@ -91,8 +99,8 @@ const rotulo = (m: Mandato, l: Linha) =>
             </thead>
             <tbody v-for="l in linhas(dados)" :key="l.id" data-quadro-linha :class="l.id === 'geral' ? 'border-t-2 border-texto' : ''">
                 <tr>
-                    <th :id="`q-cel-t-${l.id}`" scope="rowgroup" :colspan="dados.mandatos.length" class="pt-2 pb-0.5 text-left text-sm font-semibold">
-                        {{ l.curto }}<span v-if="l.escolha" class="ml-1 font-normal text-suave" title="escolha de valor">◆</span>
+                    <th :id="`q-cel-t-${l.id}`" scope="rowgroup" :colspan="dados.mandatos.length" class="pt-3 pb-1 text-left text-sm font-semibold">
+                        <span class="inline-flex items-center gap-2"><IconeTema :tema="l.id" tamanho="p" />{{ l.curto }}</span><span v-if="l.escolha" class="ml-1 font-normal text-suave" title="escolha de valor">◆</span>
                     </th>
                 </tr>
                 <tr>
@@ -106,7 +114,7 @@ const rotulo = (m: Mandato, l: Linha) =>
                             :to="l.link"
                             data-quadro-celula
                             :aria-label="rotulo(m, l)"
-                            class="flex h-11 flex-col items-center justify-center rounded leading-none"
+                            class="flex h-11 flex-col items-center justify-center rounded-xl leading-none"
                             :class="tom(l.valores[m.mandato])"
                         >
                             <span aria-hidden="true" class="text-xs">{{ conteudo(l.valores[m.mandato]).simbolo }}</span>
@@ -121,7 +129,7 @@ const rotulo = (m: Mandato, l: Linha) =>
         <table class="hidden w-full table-fixed border-collapse text-sm md:table" data-quadro="largo">
             <caption class="sr-only">Os 10 temas por mandato, comparados com a média dos 7 mandatos</caption>
             <colgroup>
-                <col class="w-48" />
+                <col class="w-56" />
             </colgroup>
             <thead>
                 <tr>
@@ -138,7 +146,7 @@ const rotulo = (m: Mandato, l: Linha) =>
             <tbody>
                 <tr v-for="l in linhas(dados)" :key="l.id" data-quadro-linha :class="l.id === 'geral' ? 'border-t-2 border-texto' : ''">
                     <th scope="row" class="py-0.5 pr-2 text-left" :class="l.id === 'geral' ? 'font-semibold' : 'font-normal'">
-                        <RouterLink :to="l.link" class="hover:underline" :title="l.nome">{{ l.curto }}</RouterLink>
+                        <RouterLink :to="l.link" class="inline-flex items-center gap-2 hover:underline" :title="l.nome"><IconeTema :tema="l.id" tamanho="p" />{{ l.curto }}</RouterLink>
                         <span v-if="l.escolha" class="ml-1 text-suave" title="escolha de valor">◆</span>
                     </th>
                     <td v-for="m in dados.mandatos" :key="m.mandato" class="border-2 border-cartao p-0">
@@ -146,7 +154,7 @@ const rotulo = (m: Mandato, l: Linha) =>
                             :to="l.link"
                             data-quadro-celula
                             :aria-label="rotulo(m, l)"
-                            class="flex h-10 items-center justify-center gap-1.5 rounded hover:outline-2 hover:outline-texto"
+                            class="flex h-10 items-center justify-center gap-1.5 rounded-xl hover:outline-2 hover:outline-texto"
                             :class="tom(l.valores[m.mandato])"
                         >
                             <span aria-hidden="true" class="text-xs">{{ conteudo(l.valores[m.mandato]).simbolo }}</span>

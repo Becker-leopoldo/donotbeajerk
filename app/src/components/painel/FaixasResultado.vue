@@ -9,12 +9,10 @@ import type { Dados } from '@/types';
 import { infoMandato, slug } from '@/lib/dados';
 import { data, numero, periodo } from '@/lib/formato';
 import TermoGlossario from './TermoGlossario.vue';
-import { leitura } from '@/lib/modo';
 
 const props = defineProps<{ dados: Dados }>();
 
 const f = computed(() => props.dados.faixas);
-const nCen = computed(() => props.dados.cenarios.length);
 
 const blocos = computed(() => [
     { id: 'topo', titulo: 'Acima dos demais em quase todos os testes', mandatos: f.value.topo },
@@ -38,10 +36,7 @@ function curtos(ms: string[]): string[] {
 function prova(m: string): string {
     const e = f.value.estavel[m];
     if (!e) return '';
-    if (leitura.modo === 'simples') {
-        return `Ficou no mesmo lugar em ${numero(Math.round(e.pct_sorteio), 0)} de cada 100 vezes que a conta foi refeita com pesos sorteados, e em ${e.cenarios} dos ${e.de} jeitos de fazer a conta.`;
-    }
-    return `Ficou na mesma posição em ${numero(e.pct_sorteio, 0)}% dos ${numero(props.dados.sorteio_pesos.n, 0)} sorteios de pesos e em ${e.cenarios} de ${e.de} cálculos (o padrão e ${e.de - 1} testes).`;
+    return `Ficou no mesmo lugar em ${numero(Math.round(e.pct_sorteio), 0)} de cada 100 vezes que a conta foi refeita com pesos sorteados, e em ${e.cenarios} dos ${e.de} jeitos de fazer a conta.`;
 }
 </script>
 
@@ -56,7 +51,7 @@ function prova(m: string): string {
             <div
                 v-for="b in blocos"
                 :key="b.id"
-                class="rounded-xl border border-linha bg-cartao p-4"
+                class="rounded-2xl border border-linha bg-cartao p-4"
                 :class="b.id === 'topo' ? 'border-l-8 border-l-azul-2' : b.id === 'base' ? 'border-l-8 border-l-laranja-2' : 'border-l-8 border-l-perto'"
             >
                 <h3 class="font-semibold">{{ b.titulo }}</h3>
@@ -84,15 +79,9 @@ function prova(m: string): string {
             Os números mostram o que aconteceu durante cada mandato, não quanto foi mérito ou culpa de cada governo. Dados de
             {{ data(dados.gerado_em) }}.
         </p>
-        <p v-if="leitura.modo === 'simples'" class="mt-3 text-xs text-suave">
+        <p class="mt-3 text-xs text-suave">
             Regra: um mandato só aparece na faixa de cima ou na de baixo quando fica no mesmo lugar em quase todos os jeitos de fazer a conta.
             Quem muda de lugar conforme a conta fica no grupo do meio.
-        </p>
-        <p v-else class="mt-3 text-xs text-suave">
-            Regra: um mandato fica numa faixa de cima ou de baixo quando ocupa a mesma posição em pelo menos {{ f.limiar }}% dos
-            <TermoGlossario termo="sorteio">sorteios de pesos</TermoGlossario> e em todos os {{ nCen }} cálculos: o padrão e os {{ nCen - 1 }}
-            <TermoGlossario termo="cenario">testes de cenário</TermoGlossario> (ou em todos menos {{ f.folga }}). Os demais formam o grupo do
-            meio, em ordem de data.
         </p>
         <RouterLink to="/teste" class="mt-2 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">
             Ver os números e mudar os pesos

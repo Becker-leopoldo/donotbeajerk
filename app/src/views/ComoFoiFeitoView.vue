@@ -1,6 +1,5 @@
 <script setup lang="ts">
 /** Como foi feito (camada 3): método, regras, limitações, fontes, arquivos para baixar e o código. */
-import { nextTick } from 'vue';
 import { RouterLink } from 'vue-router';
 import { ChevronRight } from '@lucide/vue';
 import EstadoDados from '@/components/painel/EstadoDados.vue';
@@ -9,7 +8,8 @@ import { CORTES, data, linkSeguro, numero } from '@/lib/formato';
 import { EVENTOS, INDICADORES, NAO_MEDE, PILARES } from '@/conteudo/textos';
 import { COMO_FIZEMOS_SIMPLES } from '@/conteudo/historias';
 import { BASE_DO_METODO, COMO_CONFERIR, FUNDAMENTOS, ORGAOS } from '@/conteudo/fundamentos';
-import { leitura, mudarModo } from '@/lib/modo';
+import ListaCenarios from '@/components/painel/ListaCenarios.vue';
+import DistribuicaoPosicoes from '@/components/painel/DistribuicaoPosicoes.vue';
 
 const ARQUIVOS = [
     { href: '/dados/indicadores.csv', nome: 'indicadores.csv', texto: 'os 16 números de cada mandato e as notas' },
@@ -20,16 +20,6 @@ const ARQUIVOS = [
     { href: '/dados/ranking_mandatos.py', nome: 'ranking_mandatos.py', texto: 'o código que baixa os dados e faz todas as contas' },
 ];
 
-/** Liga o modo Analista (vale para todas as telas) e leva o foco ao conteúdo que apareceu. */
-async function paraAnalista(alvo: string): Promise<void> {
-    mudarModo('analista');
-    await nextTick();
-    const el = document.getElementById(alvo);
-    if (el) {
-        el.setAttribute('tabindex', '-1');
-        el.focus();
-    }
-}
 </script>
 
 <template>
@@ -43,28 +33,18 @@ async function paraAnalista(alvo: string): Promise<void> {
                 </p>
             </header>
 
-            <section v-if="leitura.modo === 'simples'" aria-labelledby="t-passos-simples">
+            <section aria-labelledby="t-passos-simples">
                 <h2 id="t-passos-simples" class="text-lg font-semibold">Como fizemos, em 5 passos</h2>
                 <ol class="mt-2 space-y-3">
-                    <li v-for="p in COMO_FIZEMOS_SIMPLES" :key="p.titulo" class="rounded-xl border border-linha bg-cartao p-4">
+                    <li v-for="p in COMO_FIZEMOS_SIMPLES" :key="p.titulo" class="rounded-2xl border border-linha bg-cartao p-4">
                         <h3 class="font-semibold">{{ p.titulo }}</h3>
                         <p class="mt-1">{{ p.texto }}</p>
                     </li>
                 </ol>
-                <div class="mt-4 rounded-xl bg-fundo p-4">
-                    <p>Quer ver as fórmulas, as regras exatas e cada aproximação feita pelo script?</p>
-                    <button
-                        type="button"
-                        class="mt-2 inline-flex min-h-11 items-center rounded-lg border border-texto px-4 text-sm font-medium"
-                        @click="paraAnalista('t-passos')"
-                    >
-                        Ligar o modo Analista (vale para todas as telas)
-                    </button>
-                </div>
             </section>
 
-            <section v-if="leitura.modo === 'analista'" aria-labelledby="t-passos">
-                <h2 id="t-passos" class="text-lg font-semibold">O método, passo a passo</h2>
+            <section aria-labelledby="t-passos">
+                <h2 id="t-passos" class="text-lg font-semibold">A mesma conta, em linguagem técnica</h2>
                 <ol class="mt-2 list-decimal space-y-2 pl-5">
                     <li>Para cada um dos 16 números, calcula-se o valor de cada mandato: quase sempre a mudança por ano entre o começo e o fim.</li>
                     <li>
@@ -88,11 +68,11 @@ async function paraAnalista(alvo: string): Promise<void> {
             <section aria-labelledby="t-base">
                 <h2 id="t-base" class="text-lg font-semibold">Em que se baseia o método</h2>
                 <ul class="mt-2 list-disc space-y-2 pl-5">
-                    <li v-for="t in leitura.modo === 'simples' ? BASE_DO_METODO.simples : BASE_DO_METODO.analista" :key="t">{{ t }}</li>
+                    <li v-for="t in [...BASE_DO_METODO.simples, ...BASE_DO_METODO.analista]" :key="t">{{ t }}</li>
                 </ul>
             </section>
 
-            <section aria-labelledby="t-conferir" class="rounded-xl border border-linha bg-cartao p-4">
+            <section aria-labelledby="t-conferir" class="rounded-2xl border border-linha bg-cartao p-4">
                 <h2 id="t-conferir" class="text-lg font-semibold">Como conferir você mesmo, sem confiar no app</h2>
                 <ol class="mt-2 list-decimal space-y-2 pl-5">
                     <li v-for="t in COMO_CONFERIR" :key="t">{{ t }}</li>
@@ -117,7 +97,7 @@ async function paraAnalista(alvo: string): Promise<void> {
                 </dl>
             </section>
 
-            <section v-if="leitura.modo === 'analista'" aria-labelledby="t-cortes">
+            <section aria-labelledby="t-cortes">
                 <h2 id="t-cortes" class="text-lg font-semibold">Regras escritas (também são escolhas)</h2>
                 <ul class="mt-2 list-disc space-y-2 pl-5">
                     <li>
@@ -149,8 +129,31 @@ async function paraAnalista(alvo: string): Promise<void> {
                 </ul>
             </section>
 
+            <section aria-labelledby="t-testes">
+                <h2 id="t-testes" class="text-lg font-semibold">Os testes da conta</h2>
+                <p class="mt-1">
+                    Para ver o que depende das escolhas, a conta foi refeita de {{ dados.cenarios.length - 1 }} outros jeitos e com
+                    {{ numero(dados.sorteio_pesos.n, 0) }} sorteios de pesos. É como jogar dados para decidir quanto vale cada tema, muitas vezes: se
+                    um mandato fica no mesmo lugar quase sempre, o resultado dele não depende de quem escolheu os pesos.
+                </p>
+                <details class="group mt-3 rounded-2xl border border-linha bg-cartao">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 font-medium">
+                        <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
+                        Ver os {{ dados.cenarios.length - 1 }} jeitos de refazer a conta
+                    </summary>
+                    <div class="border-t border-linha p-3"><ListaCenarios :dados="dados" /></div>
+                </details>
+                <details class="group mt-3 rounded-2xl border border-linha bg-cartao">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 font-medium">
+                        <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
+                        Ver em que posição cada mandato ficou nos sorteios
+                    </summary>
+                    <div class="border-t border-linha p-3"><DistribuicaoPosicoes :dados="dados" /></div>
+                </details>
+            </section>
+
             <section aria-labelledby="t-numeros">
-                <details :open="leitura.modo === 'analista'" class="group">
+                <details class="group">
                     <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2">
                         <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
                         <h2 id="t-numeros" class="text-lg font-semibold">Os 16 números, por tema</h2>
@@ -171,8 +174,7 @@ async function paraAnalista(alvo: string): Promise<void> {
                 <h2 id="t-limites" class="text-lg font-semibold">Limitações</h2>
                 <ul class="mt-2 list-disc space-y-2 pl-5">
                     <li v-for="t in NAO_MEDE" :key="t">{{ t }}</li>
-                    <li v-if="leitura.modo === 'simples'">Com só 7 mandatos, um mandato muito diferente dos outros muda a média de todos.</li>
-                    <li v-else>Com só 7 mandatos, a média e o desvio-padrão mudam bastante se um mandato for muito diferente dos outros.</li>
+                    <li>Com só 7 mandatos, um mandato muito diferente dos outros muda a média de todos (e o desvio-padrão).</li>
                     <li>Mandatos curtos (Dilma II, 16 meses; Temer, 32) têm números mais extremos, para cima ou para baixo, só por serem curtos.</li>
                     <li>Três números mudam de forma de medir no meio do período (dívida, desemprego e impostos); isso está marcado em cada um.</li>
                     <li>Só a pandemia tem cenário de exclusão; as crises de 2008–2009 e de 2015–2016 ainda não têm.</li>
@@ -187,7 +189,7 @@ async function paraAnalista(alvo: string): Promise<void> {
                 </ul>
             </section>
 
-            <section v-if="leitura.modo === 'analista' && dados.avisos.length" aria-labelledby="t-aprox">
+            <section v-if="dados.avisos.length" aria-labelledby="t-aprox">
                 <h2 id="t-aprox" class="text-lg font-semibold">Aproximações feitas pelo script</h2>
                 <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
                     <li v-for="a in dados.avisos" :key="a">{{ a }}</li>
@@ -195,7 +197,7 @@ async function paraAnalista(alvo: string): Promise<void> {
             </section>
 
             <section aria-labelledby="t-fontes">
-                <details :open="leitura.modo === 'analista'" class="group">
+                <details class="group">
                     <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2">
                         <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
                         <h2 id="t-fontes" class="text-lg font-semibold">Fontes</h2>
@@ -237,7 +239,7 @@ async function paraAnalista(alvo: string): Promise<void> {
                 <h2 id="t-privacidade" class="text-lg font-semibold">Privacidade</h2>
                 <p class="mt-1">
                     O app não tem cadastro, não usa ferramentas de análise de visitas e não envia nada do que você faz. Os pesos e o perfil escolhidos em "Teste você"
-                    ficam só no endereço da página, depois do "#", parte que o navegador não envia a nenhum servidor; mas ficam no histórico do navegador e vão junto se você compartilhar o link. As respostas do teste "Onde você fica?", na aba Visões, não ficam em lugar nenhum: somem quando você sai da tela. No aparelho ficam apenas os avisos de "já vi" (os cartões e o passo a passo) e o modo de explicação escolhido (Simples ou Analista).
+                    ficam só no endereço da página, depois do "#", parte que o navegador não envia a nenhum servidor; mas ficam no histórico do navegador e vão junto se você compartilhar o link. As respostas do teste "Onde você fica?", na aba Visões, não ficam em lugar nenhum: somem quando você sai da tela. No aparelho ficam apenas os avisos de "já vi" do passo a passo.
                 </p>
             </section>
 

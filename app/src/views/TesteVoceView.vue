@@ -10,8 +10,6 @@ import BarrasHorizontais from '@/components/painel/BarrasHorizontais.vue';
 import ControlePesos from '@/components/painel/ControlePesos.vue';
 import SeuPerfil from '@/components/painel/SeuPerfil.vue';
 import { PERFIS } from '@/conteudo/perfis';
-import ListaCenarios from '@/components/painel/ListaCenarios.vue';
-import DistribuicaoPosicoes from '@/components/painel/DistribuicaoPosicoes.vue';
 import TermoGlossario from '@/components/painel/TermoGlossario.vue';
 import { estado, nomesDosMandatos } from '@/lib/dados';
 import { cenarioBase, fraseDasMudancas, ordemPorNota, pontasMantidas, totalComPesos, type Pesos } from '@/lib/calculo';
@@ -89,23 +87,12 @@ watch(
     },
     { immediate: true },
 );
-import { leitura, mudarModo } from '@/lib/modo';
 
 /** Depois de dois-pontos, a frase segue em minúscula (nomes de mandato continuam com maiúscula). */
 function minuscula(f: string): string {
     return f.replace(/^(Nenhuma|Mudam)/, (x) => x.toLowerCase());
 }
 
-/** Liga o modo Analista (vale para todas as telas) e leva o foco ao conteúdo que apareceu. */
-async function paraAnalista(alvo: string): Promise<void> {
-    mudarModo('analista');
-    await nextTick();
-    const el = document.getElementById(alvo);
-    if (el) {
-        el.setAttribute('tabindex', '-1');
-        el.focus();
-    }
-}
 </script>
 
 <template>
@@ -126,26 +113,25 @@ async function paraAnalista(alvo: string): Promise<void> {
             </p>
 
             <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-                <section ref="secaoPesos" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-pesos">
+                <section ref="secaoPesos" class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-pesos">
                     <h2 id="titulo-pesos" tabindex="-1" class="mb-3 text-lg font-semibold outline-none">Ou escolha você mesmo o peso de cada tema</h2>
                     <ControlePesos :pesos="pesos" :temas="temas" :indicadores-do-tema="Object.fromEntries(dados.pilares.map((p) => [p.id, p.indicadores]))" @mudar="mudar" />
                 </section>
 
-                <section class="rounded-xl border border-linha bg-cartao p-4 lg:sticky lg:top-4" aria-labelledby="titulo-resultado" data-tutorial="resultado">
+                <section class="rounded-2xl border border-linha bg-cartao p-4 lg:sticky lg:top-4" aria-labelledby="titulo-resultado" data-tutorial="resultado">
                     <h2 id="titulo-resultado" class="font-semibold">Resultado com os seus pesos</h2>
                     <div aria-live="polite">
                         <p v-if="!resultado" class="mt-2 text-[15px]">Com todos os temas em "Não conta" não há nota. Escolha ao menos um tema.</p>
                         <template v-else>
                             <p class="mt-2 text-[15px] font-medium">
-                                <template v-if="resultado.pontas.mantidas && leitura.modo === 'simples'">Quem estava em cima e quem estava embaixo continua no mesmo lugar.</template>
-                                <template v-else-if="resultado.pontas.mantidas">As pontas não mudam: os mandatos das faixas de cima e de baixo ficam nas mesmas posições.</template>
+                                <template v-if="resultado.pontas.mantidas">Quem estava em cima e quem estava embaixo continua no mesmo lugar.</template>
                                 <template v-else>
-                                    {{ leitura.modo === 'simples' ? 'Com estes pesos, muda quem estava em cima ou embaixo:' : 'As pontas mudam com estes pesos:' }}
+                                    Com estes pesos, muda quem estava em cima ou embaixo:
                                     {{ resultado.pontas.quais.map((q) => `${q.mandato} (${q.de}ª → ${q.para}ª)`).join(', ') }}.
                                 </template>
                             </p>
                             <p class="text-[15px]">
-                                {{ leitura.modo === 'simples' ? 'Comparado com pesos iguais' : 'Em relação ao cálculo padrão' }}:
+                                Comparado com pesos iguais:
                                 {{ minuscula(resultado.frase) }}
                             </p>
                         </template>
@@ -157,51 +143,8 @@ async function paraAnalista(alvo: string): Promise<void> {
                 </section>
             </div>
 
-            <section aria-labelledby="titulo-cenarios">
-                <h2 id="titulo-cenarios" class="text-lg font-semibold">
-                    {{ leitura.modo === 'simples' ? `A conta refeita de ${dados.cenarios.length - 1} outros jeitos` : `Os ${dados.cenarios.length - 1} testes já feitos` }}
-                </h2>
-                <p class="mb-3 mt-1 max-w-prose text-[15px]">
-                    Cada <TermoGlossario termo="cenario">cenário de teste</TermoGlossario> refaz a conta com uma escolha diferente. Aqui aparece só o
-                    que muda na ordem em relação ao cálculo padrão.
-                </p>
-                <ListaCenarios v-if="leitura.modo === 'analista'" :dados="dados" />
-                <details v-else class="group rounded-xl border border-linha bg-cartao">
-                    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 font-medium">
-                        <span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">›</span>
-                        Ver os {{ dados.cenarios.length - 1 }} testes, um por um
-                    </summary>
-                    <div class="border-t border-linha p-3">
-                        <ListaCenarios :dados="dados" />
-                    </div>
-                </details>
-            </section>
-
-            <section aria-labelledby="titulo-sorteio" class="rounded-xl border border-linha bg-cartao p-4">
-                <h2 id="titulo-sorteio" class="text-lg font-semibold">
-                    {{ dados.sorteio_pesos.n.toLocaleString('pt-BR') }} <TermoGlossario termo="sorteio">sorteios de pesos</TermoGlossario>
-                </h2>
-                <p class="mb-3 mt-1 max-w-prose text-[15px]">
-                    Em vez de escolher os pesos, o computador sorteou pesos aleatórios para os 10 temas e contou em que posição cada mandato ficou.
-                </p>
-                <DistribuicaoPosicoes v-if="leitura.modo === 'analista'" :dados="dados" />
-                <template v-else>
-                    <p class="max-w-prose text-[15px]">
-                        É como jogar dados para decidir quanto vale cada tema, e repetir isso muitas vezes. Se um mandato fica no mesmo lugar quase
-                        sempre, o resultado dele não depende de quem escolheu os pesos. O resumo está em "Como cada mandato ficou, comparado aos outros", no Início.
-                    </p>
-                    <button
-                        type="button"
-                        class="mt-3 inline-flex min-h-11 items-center rounded-lg border border-texto px-4 text-sm font-medium"
-                        @click="paraAnalista('titulo-sorteio')"
-                    >
-                        Ver a tabela completa (liga o modo Analista em todas as telas)
-                    </button>
-                </template>
-            </section>
-
             <RouterLink to="/como-foi-feito" class="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">
-                Como foi calculado
+                Como foi calculado e os outros jeitos de refazer a conta
             </RouterLink>
 
             <!-- celular e tablet: o efeito do peso fica à vista enquanto a pessoa mexe nos controles -->

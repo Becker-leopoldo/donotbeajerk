@@ -12,15 +12,13 @@ import BarrasHorizontais from '@/components/painel/BarrasHorizontais.vue';
 import GraficoAnoAno from '@/components/painel/GraficoAnoAno.vue';
 import SeloIndicador from '@/components/painel/SeloIndicador.vue';
 import { estado } from '@/lib/dados';
-import { comSinal, linkSeguro, mesAno } from '@/lib/formato';
+import { linkSeguro, mesAno } from '@/lib/formato';
 import { INDICADORES, LADOS_DO_NUMERO, PILARES } from '@/conteudo/textos';
 import { barrasDeValor, mediaDoIndicador, notasDoIndicador, valorExibido } from '@/lib/vistas';
 import ContaExplicada from '@/components/painel/ContaExplicada.vue';
 import BaseDoNumero from '@/components/painel/BaseDoNumero.vue';
 import { FRASE_SIMPLES, HISTORIAS } from '@/conteudo/historias';
 import { ChevronRight } from '@lucide/vue';
-import { leitura } from '@/lib/modo';
-import { numero } from '@/lib/formato';
 
 const props = defineProps<{ id: string }>();
 const ind = computed(() => estado.dados?.indicadores.find((i) => i.id === props.id));
@@ -31,7 +29,7 @@ const series = computed(() => estado.dados?.series[props.id]?.series ?? []);
 
 const historia = computed(() => HISTORIAS[props.id]);
 
-/** Uma linha por mandato com o número, a conta de onde ele vem e (no analista) a nota padronizada. */
+/** Uma linha por mandato com o número e a conta de onde ele vem. */
 const origens = computed(() => {
     const d = estado.dados;
     if (!d || !ind.value) return [];
@@ -41,15 +39,6 @@ const origens = computed(() => {
         const v = valorExibido(ind.value!, bruto);
         return { mandato: m.mandato, valor: v, z: z[m.mandato] ?? null, conta: d.contas?.[props.id]?.[m.mandato] };
     });
-});
-
-/** Média e desvio-padrão (populacional) do valor como a conta usa, para o modo analista. */
-const resumo = computed(() => {
-    const vs = origens.value.map((o) => (ind.value ? ind.value.valores[o.mandato] : null)).filter((v): v is number => v != null);
-    if (!vs.length) return null;
-    const media = vs.reduce((a, b) => a + b, 0) / vs.length;
-    const dp = Math.sqrt(vs.reduce((a, b) => a + (b - media) ** 2, 0) / vs.length);
-    return { media, dp, n: vs.length };
 });
 
 function ate(v: string | null): string {
@@ -63,18 +52,15 @@ function ate(v: string | null): string {
         <RouterLink :to="ind ? `/temas/${ind.pilar}` : '/temas'" class="-ml-1 inline-flex min-h-11 items-center gap-1 px-1 text-sm font-medium">
             <ArrowLeft class="size-4" aria-hidden="true" /> {{ ind ? PILARES[ind.pilar]?.nome ?? 'Tema' : 'Todos os temas' }}
         </RouterLink>
-        <section v-if="!ind || !t" class="mt-3 rounded-xl border border-linha bg-cartao p-5">
+        <section v-if="!ind || !t" class="mt-3 rounded-2xl border border-linha bg-cartao p-5">
             <h1 class="text-xl font-semibold">Número não encontrado</h1>
             <p class="mt-1">O endereço pode estar incompleto. Escolha um tema e depois o número.</p>
         </section>
         <article v-else class="mt-2 space-y-5">
             <header>
                 <h1 class="text-2xl font-semibold">{{ t.nome }}</h1>
-                <p v-if="leitura.modo === 'simples' && historia" class="mt-2 text-base leading-relaxed">{{ historia.historia }}</p>
-                <template v-else>
-                    <p class="mt-1 text-[15px]">{{ t.oQueMede }}</p>
-                    <p v-if="historia" class="mt-2 rounded-lg bg-fundo p-3 text-sm"><span class="font-semibold">Fórmula.</span> {{ historia.formula }}</p>
-                </template>
+                <p v-if="historia" class="mt-2 text-base leading-relaxed">{{ historia.historia }}</p>
+                <p v-else class="mt-1 text-[15px]">{{ t.oQueMede }}</p>
                 <p class="mt-2 font-medium">{{ t.sentido }}</p>
                 <p class="mt-1 text-[15px] text-suave">{{ t.porque }}</p>
                 <div v-if="t.selos.length" class="mt-2 flex flex-wrap gap-2">
@@ -109,25 +95,25 @@ function ate(v: string | null): string {
                 </button>
             </div>
 
-            <section v-if="vista === 'mandato'" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-por-mandato">
+            <section v-if="vista === 'mandato'" class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-por-mandato">
                 <h2 id="titulo-por-mandato" class="font-semibold">Por mandato</h2>
                 <p class="mb-1 text-sm">
                     <strong class="font-semibold">Como ler:</strong> o tamanho da barra é o número de cada mandato. A cor compara com a média dos
                     7, pelo critério deste número: azul, acima da média; laranja, abaixo; cinza, na média.
                 </p>
                 <p class="mb-3 text-sm text-suave">
-                    Unidade: {{ t.unidade }}<template v-if="leitura.modo === 'simples'"> Em "De onde vem cada número", logo abaixo, cada valor é explicado em palavras.</template>
+                    Unidade: {{ t.unidade }} Em "De onde vem cada número", logo abaixo, cada valor é explicado em palavras.
                 </p>
                 <BarrasHorizontais
                     :titulo="`${t.nome} por mandato`"
                     :itens="barrasDeValor(dados, ind)"
-                    :referencia="{ valor: mediaDoIndicador(dados, ind), rotulo: leitura.modo === 'simples' ? 'média dos 7 mandatos' : `média do período (${comSinal(mediaDoIndicador(dados, ind), t.casas)})` }"
+                    :referencia="{ valor: mediaDoIndicador(dados, ind), rotulo: 'média dos 7 mandatos' }"
                     cabecalho-valor="Valor"
                     :lados="LADOS_DO_NUMERO[ind.id]"
                 />
             </section>
 
-            <section v-else class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-ano-a-ano">
+            <section v-else class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-ano-a-ano">
                 <h2 id="titulo-ano-a-ano" class="font-semibold">Ano a ano</h2>
                 <p class="mb-3 text-sm text-suave">O dado oficial, antes de qualquer conta, com os mandatos ao fundo.</p>
                 <GraficoAnoAno v-if="series.length" :dados="dados" :series="series" :quebra="t.quebra" :titulo="`${t.nome}, ano a ano`" />
@@ -137,21 +123,16 @@ function ate(v: string | null): string {
                 </p>
             </section>
 
-            <section v-if="origens.some((o) => o.conta)" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-origem">
+            <section v-if="origens.some((o) => o.conta)" class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-origem">
                 <h2 id="titulo-origem" class="font-semibold">De onde vem cada número</h2>
-                <p v-if="leitura.modo === 'simples'" class="mb-2 text-sm text-suave">Toque num mandato para ver a conta, passo a passo.</p>
-                <p v-else-if="resumo" class="mb-2 text-sm text-suave">
-                    Média {{ numero(resumo.media, 3) }}, desvio-padrão {{ numero(resumo.dp, 3) }} (populacional, {{ resumo.n }} mandatos).
-                    Nota z = (valor − média) ÷ desvio-padrão{{ ind.maior_melhor ? '' : ', com o sinal trocado (cair conta a favor)' }}.
-                </p>
+                <p class="mb-2 text-sm text-suave">Toque num mandato para ver a conta, passo a passo.</p>
                 <ul class="divide-y divide-linha">
                     <li v-for="o in origens" :key="o.mandato">
                         <details v-if="o.conta" class="group">
                             <summary class="flex min-h-11 cursor-pointer list-none items-center gap-3 py-2">
                                 <span class="shrink-0 whitespace-nowrap font-medium">{{ o.mandato }}</span>
                                 <span class="min-w-0 flex-1 text-right text-sm">
-                                    <template v-if="leitura.modo === 'simples'">{{ o.valor == null ? 'sem dado' : (FRASE_SIMPLES[id] ?? t.frase)(ind.valores[o.mandato]!) }}</template>
-                                    <template v-else>{{ comSinal(o.valor, t.casas) }} · z {{ comSinal(o.z, 2) }}</template>
+                                    {{ o.valor == null ? 'sem dado' : (FRASE_SIMPLES[id] ?? t.frase)(ind.valores[o.mandato]!) }}
                                 </span>
                                 <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
                             </summary>

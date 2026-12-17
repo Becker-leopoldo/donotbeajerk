@@ -1,30 +1,16 @@
 <script setup lang="ts">
 import { CircleHelp } from '@lucide/vue';
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
 import UpIrPara from '@/components/up/UpIrPara.vue';
 import UpTabBar from '@/components/up/UpTabBar.vue';
 import { ABAS } from '@/conteudo/abas';
 import UpInstalarApp from '@/components/up/UpInstalarApp.vue';
 import UpBottomSheet from '@/components/up/UpBottomSheet.vue';
-import UpAlternarModo from '@/components/up/UpAlternarModo.vue';
 import { COMO_LER } from '@/conteudo/textos';
 import { PASSOS_INICIO, PASSOS_TESTE } from '@/tutorial/passos';
 import { abrirAgora } from '@/tutorial/useTutorial';
 import { estado } from '@/lib/dados';
-import { leitura } from '@/lib/modo';
-
-// Quem usa leitor de tela fica sabendo que o conteúdo mudou, em todas as telas.
-const avisoModo = ref('');
-watch(
-    () => leitura.modo,
-    (m) => {
-        avisoModo.value =
-            m === 'simples'
-                ? 'Modo Simples ligado em todas as telas: explicações com exemplos do dia a dia.'
-                : 'Modo Analista ligado em todas as telas: fórmulas, notas e todos os testes. Para voltar, use a chave Explicação no topo.';
-    },
-);
 
 const route = useRoute();
 const router = useRouter();
@@ -62,10 +48,6 @@ async function passoAPassoDoInicio(): Promise<void> {
                 <img src="/favicon.svg" alt="" class="size-6" />
                 <span>Mandatos em Números <span class="font-normal text-suave">2003–2026</span></span>
             </RouterLink>
-            <div class="order-last flex w-full items-center gap-2 md:order-none md:ml-auto md:w-auto">
-                <span id="rotulo-modo" class="text-sm text-suave">Explicação:</span>
-                <UpAlternarModo rotulo="rotulo-modo" />
-            </div>
             <div class="flex items-center gap-1">
                 <UpInstalarApp />
                 <button
@@ -86,7 +68,6 @@ async function passoAPassoDoInicio(): Promise<void> {
             <UpTabBar :abas="abas" :atual="atual" />
         </div>
     </div>
-    <p class="sr-only" role="status" aria-live="polite">{{ avisoModo }}</p>
     <main id="conteudo" tabindex="-1" class="mx-auto max-w-5xl px-4 pb-28 pt-5 outline-none md:pb-12">
         <RouterView />
     </main>

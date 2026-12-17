@@ -2,7 +2,6 @@
 import type { Dados, Indicador, Mandato, Serie } from '@/types';
 import type { ItemBarra } from '@/components/painel/BarrasHorizontais.vue';
 import { comSinal, falado, faixaDaNota, notaEmPalavras, numero, periodo, type Faixa } from '@/lib/formato';
-import { leitura } from '@/lib/modo';
 import { INDICADORES } from '@/conteudo/textos';
 
 /** Selo curto ao lado do nome: em andamento, ou a duração quando o mandato foi curto. */
@@ -35,12 +34,9 @@ export const NOTA_CURTA: Record<Faixa, string> = {
     'bem-acima': 'bem acima',
 };
 
-/** Texto da nota: no simples, em palavras ("bem acima"); no analista, o número com sinal. */
+/** Texto da nota em palavras ("bem acima"), com a frase inteira para o leitor de tela. */
 export function textoDaNota(v: number | null): { texto: string; falado: string } {
-    if (leitura.modo === 'simples') {
-        return v == null ? { texto: '–', falado: 'sem dado' } : { texto: NOTA_CURTA[faixaDaNota(v)], falado: notaEmPalavras(v) };
-    }
-    return { texto: comSinal(v), falado: falado(v) };
+    return v == null ? { texto: '–', falado: 'sem dado' } : { texto: NOTA_CURTA[faixaDaNota(v)], falado: notaEmPalavras(v) };
 }
 
 export function barrasDeNota(d: Dados, valores: Record<string, number | null>): ItemBarra[] {

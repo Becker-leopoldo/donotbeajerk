@@ -3,7 +3,8 @@
 import type { Passo } from './comum';
 
 // v2: entrou o passo do modo de explicação (Simples ou Analista); quem já viu o v1 vê de novo, uma vez.
-export const CHAVE_INICIO = 'mandatos:v2:tutorial:inicio:0';
+// v3 (12/2026): Início virou o quadro dos temas e o app ficou só na versão de criança; quem já viu o v2 vê de novo, uma vez.
+export const CHAVE_INICIO = 'mandatos:v3:tutorial:inicio:0';
 // v2: entrou o passo dos perfis de eleitor; quem já viu o v1 vê de novo, uma vez.
 export const CHAVE_TESTE = 'mandatos:v2:tutorial:teste:0';
 
@@ -12,11 +13,6 @@ export const PASSOS_INICIO: Passo[] = [
         seletor: '[data-tutorial="quadro"]',
         titulo: 'Tudo numa olhada',
         texto: 'Cada linha é um tema e cada coluna um mandato. Azul (▲): acima da média dos 7 naquele tema; laranja (▼): abaixo; cinza (●): perto. Toque num quadradinho para ver os números de verdade.',
-    },
-    {
-        seletor: '[data-tutorial="modo"]',
-        titulo: 'Simples ou Analista',
-        texto: 'No modo Simples, cada número vem com uma história e a conta contada em palavras. O modo Analista mostra as notas, as fórmulas e todos os testes. Troque quando quiser; a escolha fica só neste aparelho.',
     },
     {
         seletor: '[data-tutorial="perfis-inicio"]',

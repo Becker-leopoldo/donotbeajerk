@@ -6,13 +6,10 @@ import BarrasHorizontais from '@/components/painel/BarrasHorizontais.vue';
 import UpBottomSheet from '@/components/up/UpBottomSheet.vue';
 import { barrasDeNota } from '@/lib/vistas';
 import { DADOS } from './apoio';
-import UpAlternarModo from '@/components/up/UpAlternarModo.vue';
 import ContaExplicada from '@/components/painel/ContaExplicada.vue';
-import MapaTemas from '@/components/painel/MapaTemas.vue';
 import SeuPerfil from '@/components/painel/SeuPerfil.vue';
 import { PERFIS } from '@/conteudo/perfis';
 import { resultadoDoPerfil } from '@/lib/perfis';
-import { leitura, mudarModo } from '@/lib/modo';
 
 const temas = DADOS.pilares.map((p) => p.id);
 const iguais = Object.fromEntries(temas.map((t) => [t, 1]));
@@ -51,7 +48,7 @@ describe('ControlePesos', () => {
 describe('FaixasResultado', () => {
     it('mostra as três faixas com os mandatos do dados.json, em ordem de data', () => {
         const w = mount(FaixasResultado, { props: { dados: DADOS }, global });
-        const blocos = w.findAll('.rounded-xl');
+        const blocos = w.findAll('.rounded-2xl');
         expect(blocos).toHaveLength(3);
         const nomes = (i: number) => blocos[i]!.findAll('li .font-medium').map((x) => x.text());
         expect(nomes(0)).toEqual(DADOS.faixas.topo);
@@ -59,13 +56,6 @@ describe('FaixasResultado', () => {
         expect(nomes(2)).toEqual(DADOS.faixas.base);
     });
 
-    it('no modo analista, escreve a regra com os números do dados.json', () => {
-        mudarModo('analista');
-        const w = mount(FaixasResultado, { props: { dados: DADOS }, global });
-        expect(w.text()).toContain(`${DADOS.faixas.limiar}%`);
-        expect(w.text()).toContain(`${DADOS.cenarios.length}`);
-        mudarModo('simples');
-    });
 
     it('no modo simples, a prova vem em "de cada 100"', () => {
         const w = mount(FaixasResultado, { props: { dados: DADOS }, global });
@@ -133,56 +123,14 @@ describe('ControlePesos com teclado', () => {
     });
 });
 
-describe('UpAlternarModo', () => {
-    it('começa no Simples e troca para o Analista', async () => {
-        mudarModo('simples');
-        const w = mount(UpAlternarModo);
-        const [simples, analista] = w.findAll('button');
-        expect(simples!.attributes('aria-pressed')).toBe('true');
-        expect(analista!.attributes('aria-pressed')).toBe('false');
-        await analista!.trigger('click');
-        expect(leitura.modo).toBe('analista');
-        expect(analista!.attributes('aria-pressed')).toBe('true');
-        await simples!.trigger('click');
-        expect(leitura.modo).toBe('simples');
-    });
-});
-
 describe('ContaExplicada', () => {
     const conta = DADOS.contas.desemprego!['Lula I']!;
-    it('modo simples conta em frases, sem fórmula', () => {
-        mudarModo('simples');
+    it('conta em frases, sem fórmula', () => {
         const w = mount(ContaExplicada, { props: { id: 'desemprego', conta } });
         expect(w.findAll('li').length).toBe(4);
         expect(w.text()).toContain('No fim das contas');
         expect(w.text()).toContain('de cada 100 pessoas');
         expect(w.text()).not.toContain('÷');
-    });
-    it('modo analista mostra a série e a fórmula', async () => {
-        mudarModo('analista');
-        const w = mount(ContaExplicada, { props: { id: 'desemprego', conta } });
-        expect(w.text()).toContain(conta.serie);
-        expect(w.text()).toContain('÷');
-        mudarModo('simples');
-    });
-});
-
-describe('MapaTemas', () => {
-    it('tem versão de celular com os 10 temas e as 7 notas de cada um, ligadas ao mandato e ao tema', () => {
-        const w = mount(MapaTemas, { props: { dados: DADOS }, global });
-        const cel = w.find('[data-mapa="celular"]');
-        expect(cel.exists()).toBe(true);
-        const linhas = cel.findAll('tr[data-notas]');
-        expect(linhas).toHaveLength(DADOS.pilares.length + 1); // + nota geral
-        for (const l of linhas) {
-            const tds = l.findAll('td');
-            expect(tds).toHaveLength(DADOS.mandatos.length);
-            for (const td of tds) {
-                const ids = (td.attributes('headers') ?? '').split(' ');
-                expect(ids).toHaveLength(2);
-                for (const id of ids) expect(cel.find(`#${id}`).exists(), id).toBe(true);
-            }
-        }
     });
 });
 

@@ -55,7 +55,7 @@ function conjuntoAtivo(): string | undefined {
                     v-for="c in CONJUNTOS"
                     :key="c.id"
                     type="button"
-                    class="min-h-11 rounded-xl border p-3 text-left"
+                    class="min-h-11 rounded-2xl border p-3 text-left"
                     :class="conjuntoAtivo() === c.id ? 'border-texto border-2' : 'border-linha'"
                     :aria-pressed="conjuntoAtivo() === c.id"
                     @click="emit('mudar', { ...c.pesos })"

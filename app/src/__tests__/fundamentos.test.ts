@@ -5,7 +5,6 @@ import { DADOS } from './apoio';
 import { BASE_DO_METODO, COMO_CONFERIR, FUNDAMENTOS, ORGAOS } from '@/conteudo/fundamentos';
 import { INDICADORES } from '@/conteudo/textos';
 import BaseDoNumero from '@/components/painel/BaseDoNumero.vue';
-import { mudarModo } from '@/lib/modo';
 
 describe('base técnica de cada número', () => {
     it.each(DADOS.indicadores.map((i) => [i.id] as const))('%s tem por que entra, critério, quem mede e referência', (id) => {
@@ -60,19 +59,12 @@ describe('base técnica de cada número', () => {
 
 describe('BaseDoNumero', () => {
     const global = { stubs: { RouterLink: RouterLinkStub } };
-    it('modo simples: por que entra, critério e quem mede em palavras; sem a referência formal', () => {
-        mudarModo('simples');
+    it('por que entra, critério e quem mede em palavras, e a referência formal para quem quiser conferir', () => {
         const w = mount(BaseDoNumero, { props: { id: 'desemprego' }, global });
         expect(w.text()).toContain(FUNDAMENTOS.desemprego!.porQueEntra);
         expect(w.text()).toContain(FUNDAMENTOS.desemprego!.criterio);
         expect(w.text()).toContain(ORGAOS.oit!.quem);
-        expect(w.text()).not.toContain(FUNDAMENTOS.desemprego!.referencia);
-    });
-    it('modo analista: mostra a referência formal', () => {
-        mudarModo('analista');
-        const w = mount(BaseDoNumero, { props: { id: 'desemprego' }, global });
         expect(w.text()).toContain(FUNDAMENTOS.desemprego!.referencia);
-        mudarModo('simples');
     });
     it('mostra a pendência quando existe, sempre à vista (fora do bloco que fecha)', () => {
         const w = mount(BaseDoNumero, { props: { id: 'despesa' }, global });

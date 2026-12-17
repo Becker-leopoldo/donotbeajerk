@@ -12,14 +12,13 @@ import BarrasHorizontais, { type ItemBarra } from '@/components/painel/BarrasHor
 import TermoGlossario from '@/components/painel/TermoGlossario.vue';
 import type { Dados } from '@/types';
 import { estado, slug as slugDe } from '@/lib/dados';
-import { comSinal, falado, faixaDaNota, mesAno, notaEmPalavras, numero, periodo, simbolo } from '@/lib/formato';
+import { faixaDaNota, mesAno, notaEmPalavras, numero, periodo } from '@/lib/formato';
 import { EVENTOS, INDICADORES, PILARES } from '@/conteudo/textos';
-import { COM_INICIO_FIM, dadosAte, eventosNoMandato, faixaDoMandato, faltando, inicioFim, notasDoIndicador, TEXTO_FAIXA, textoDaNota } from '@/lib/vistas';
+import { COM_INICIO_FIM, dadosAte, eventosNoMandato, faltando, inicioFim, textoDaNota } from '@/lib/vistas';
 import { FRASE_SIMPLES } from '@/conteudo/historias';
 import { ChevronRight } from '@lucide/vue';
 import ContaExplicada from '@/components/painel/ContaExplicada.vue';
 import MandalaTemas from '@/components/painel/MandalaTemas.vue';
-import { leitura } from '@/lib/modo';
 
 const props = defineProps<{ slug: string }>();
 
@@ -48,6 +47,7 @@ function temas(d: Dados, m: string): ItemBarra[] {
         const v = p.valores[m] ?? null;
         return {
             chave: p.id,
+            tema: p.id,
             rotulo: PILARES[p.id]?.nome ?? p.pilar,
             valor: v,
             ...textoDaNota(v),
@@ -83,7 +83,7 @@ function sentido(a: number, b: number): string {
             <ArrowLeft class="size-4" aria-hidden="true" /> Todos os mandatos
         </RouterLink>
 
-        <section v-if="!mandato" class="mt-3 rounded-xl border border-linha bg-cartao p-5">
+        <section v-if="!mandato" class="mt-3 rounded-2xl border border-linha bg-cartao p-5">
             <h1 class="text-xl font-semibold">Mandato não encontrado</h1>
             <p class="mt-1">O endereço pode estar incompleto. Escolha um mandato na lista.</p>
         </section>
@@ -102,17 +102,10 @@ function sentido(a: number, b: number): string {
                 </p>
             </header>
 
-            <section class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-nota-geral">
+            <section class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-nota-geral">
                 <h2 id="titulo-nota-geral" class="font-semibold">Comparado aos outros mandatos</h2>
-                <p class="mt-1 text-lg font-semibold leading-snug">{{ TEXTO_FAIXA[faixaDoMandato(dados, mandato.mandato)] }}.</p>
-                <p v-if="leitura.modo === 'simples'" class="mt-1">
-                    Somando todos os temas, este mandato ficou {{ notaEmPalavras(dados.total[mandato.mandato] ?? null) }}.
-                </p>
-                <p v-else class="mt-1">
-                    <TermoGlossario termo="notaGeral">Nota geral</TermoGlossario>:
-                    <span class="tabular-nums" :aria-label="falado(dados.total[mandato.mandato])"
-                        ><span aria-hidden="true">{{ simbolo(dados.total[mandato.mandato] ?? null) }} {{ comSinal(dados.total[mandato.mandato]) }}</span></span
-                    >, {{ notaEmPalavras(dados.total[mandato.mandato] ?? null) }}.
+                <p class="mt-1 text-lg font-semibold leading-snug">
+                    Somando os 10 temas, ficou {{ notaEmPalavras(dados.total[mandato.mandato] ?? null) }}.
                 </p>
                 <p class="mt-1 text-sm text-suave">Compara com os outros 6 mandatos deste período; não é nota de 0 a 10.</p>
             </section>
@@ -133,7 +126,7 @@ function sentido(a: number, b: number): string {
                 <p class="text-sm text-suave">Subir ou cair não é bom nem ruim por si: depende do número.</p>
                 <ul class="mt-2 grid gap-2 sm:grid-cols-2">
                     <template v-for="id in COM_INICIO_FIM" :key="id">
-                        <li v-if="inicioFim(dados, mandato, id)" class="rounded-xl border border-linha bg-cartao p-3">
+                        <li v-if="inicioFim(dados, mandato, id)" class="rounded-2xl border border-linha bg-cartao p-3">
                             <p class="text-sm">{{ UNIDADE[id]?.nome }}</p>
                             <p class="text-lg font-semibold tabular-nums">
                                 {{ numero(inicioFim(dados, mandato, id)!.valorInicio, UNIDADE[id]?.casas) }}{{ sufixo(id) }}
@@ -153,27 +146,27 @@ function sentido(a: number, b: number): string {
 
             <section aria-labelledby="titulo-pontas" class="grid gap-3 sm:grid-cols-2">
                 <h2 id="titulo-pontas" class="sr-only">Temas mais perto do topo e da base, neste mandato</h2>
-                <div class="rounded-xl border border-linha bg-cartao p-4">
+                <div class="rounded-2xl border border-linha bg-cartao p-4">
                     <h3 class="font-semibold">Temas em que este mandato ficou mais perto do topo</h3>
                     <ul class="mt-1 space-y-1">
                         <li v-for="t in pontas(dados, mandato.mandato).altas" :key="t.id" class="flex items-center justify-between gap-2 text-[15px]">
                             <RouterLink :to="`/temas/${t.id}`" class="inline-flex min-h-10 items-center underline-offset-2 hover:underline">{{ t.nome }}</RouterLink>
-                            <span class="text-right text-sm"><span v-if="leitura.modo === 'analista'" class="tabular-nums" :aria-label="falado(t.v)"><span aria-hidden="true">{{ comSinal(t.v) }}</span></span><span class="block text-xs text-suave">{{ notaEmPalavras(t.v) }}</span></span>
+                            <span class="text-right text-sm"><span class="block text-xs text-suave">{{ notaEmPalavras(t.v) }}</span></span>
                         </li>
                     </ul>
                 </div>
-                <div class="rounded-xl border border-linha bg-cartao p-4">
+                <div class="rounded-2xl border border-linha bg-cartao p-4">
                     <h3 class="font-semibold">Temas em que este mandato ficou mais perto da base</h3>
                     <ul class="mt-1 space-y-1">
                         <li v-for="t in pontas(dados, mandato.mandato).baixas" :key="t.id" class="flex items-center justify-between gap-2 text-[15px]">
                             <RouterLink :to="`/temas/${t.id}`" class="inline-flex min-h-10 items-center underline-offset-2 hover:underline">{{ t.nome }}</RouterLink>
-                            <span class="text-right text-sm"><span v-if="leitura.modo === 'analista'" class="tabular-nums" :aria-label="falado(t.v)"><span aria-hidden="true">{{ comSinal(t.v) }}</span></span><span class="block text-xs text-suave">{{ notaEmPalavras(t.v) }}</span></span>
+                            <span class="text-right text-sm"><span class="block text-xs text-suave">{{ notaEmPalavras(t.v) }}</span></span>
                         </li>
                     </ul>
                 </div>
             </section>
 
-            <section class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-mandala">
+            <section class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-mandala">
                 <h2 id="titulo-mandala" class="font-semibold">A mandala dos temas</h2>
                 <p class="mt-1 text-sm text-suave">
                     Cada ponta é um tema. Quanto mais para fora, mais acima da média do período; o círculo escuro é a média. Ponto azul: acima da
@@ -197,15 +190,17 @@ function sentido(a: number, b: number): string {
                 />
             </section>
 
-            <section class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-temas-mandato">
+            <section class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-temas-mandato">
                 <h2 id="titulo-temas-mandato" class="mb-2 font-semibold">Nota de cada <TermoGlossario termo="tema">tema</TermoGlossario></h2>
                 <BarrasHorizontais :titulo="`Nota de cada tema em ${mandato.mandato}`" :itens="temas(dados, mandato.mandato)" simetrico cabecalho-valor="Nota" />
             </section>
 
-            <section aria-labelledby="titulo-numeros">
-                <h2 id="titulo-numeros" class="font-semibold">{{ leitura.modo === 'simples' ? 'Cada número, em palavras' : 'Cada número, com a conta' }}</h2>
-                <p v-if="leitura.modo === 'simples'" class="text-sm text-suave">Toque em "De onde vem esse número?" para ver a conta feita com os dados oficiais.</p>
-                <ul class="mt-2 divide-y divide-linha rounded-xl border border-linha bg-cartao">
+            <details class="group rounded-2xl border border-linha bg-cartao" data-numeros-mandato>
+                <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 p-4 font-semibold">
+                    <ChevronRight class="size-5 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
+                    <span id="titulo-numeros">Os {{ dados.indicadores.length }} números deste mandato, em palavras</span>
+                </summary>
+                <ul class="divide-y divide-linha border-t border-linha">
                     <li v-for="ind in dados.indicadores" :key="ind.id" class="p-3">
                         <RouterLink :to="`/indicadores/${ind.id}`" class="inline-flex min-h-10 items-center text-sm font-medium underline-offset-2 hover:underline">
                             {{ INDICADORES[ind.id]?.nome ?? ind.indicador }}
@@ -213,15 +208,12 @@ function sentido(a: number, b: number): string {
                         <template v-if="ind.valores[mandato.mandato] != null">
                             <p class="text-[15px]">
                                 Neste mandato,
-                                {{ (leitura.modo === 'simples' && FRASE_SIMPLES[ind.id] ? FRASE_SIMPLES[ind.id]! : INDICADORES[ind.id]!.frase)(ind.valores[mandato.mandato]!) }}.
-                                <span v-if="leitura.modo === 'analista'" class="whitespace-nowrap text-sm text-suave">
-                                    (z {{ comSinal(notasDoIndicador(dados, ind)[mandato.mandato] ?? null, 2) }})
-                                </span>
+                                {{ (FRASE_SIMPLES[ind.id] ?? INDICADORES[ind.id]!.frase)(ind.valores[mandato.mandato]!) }}.
                             </p>
                             <details v-if="dados.contas?.[ind.id]?.[mandato.mandato]" class="group mt-1">
                                 <summary class="inline-flex min-h-10 cursor-pointer list-none items-center gap-1 text-sm font-medium underline-offset-2 hover:underline">
                                     <ChevronRight class="size-4 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
-                                    {{ leitura.modo === 'simples' ? 'De onde vem esse número?' : 'Conta com os dados' }}
+                                    De onde vem esse número?
                                 </summary>
                                 <div class="mt-1">
                                     <ContaExplicada :id="ind.id" :conta="dados.contas[ind.id]![mandato.mandato]!" />
@@ -231,11 +223,11 @@ function sentido(a: number, b: number): string {
                         <p v-else class="text-[15px] text-suave">Sem dado para este mandato.</p>
                     </li>
                 </ul>
-                <p v-if="faltando(dados, mandato.mandato).length" class="mt-2 text-sm text-suave">
+                <p v-if="faltando(dados, mandato.mandato).length" class="p-3 text-sm text-suave">
                     Sem dado neste mandato: {{ faltando(dados, mandato.mandato).map((i) => INDICADORES[i.id]?.nome ?? i.indicador).join(', ') }}. A nota
                     do tema usa só os números que existem.
                 </p>
-            </section>
+            </details>
 
             <RouterLink to="/como-foi-feito" class="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">
                 Como foi calculado

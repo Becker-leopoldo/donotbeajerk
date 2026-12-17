@@ -1,5 +1,5 @@
 // "De onde vem o número": refaz a conta do script com os valores de partida e a conta em palavras,
-// no modo simples (história) ou no analista (fórmula com os números).
+// em frases, passo a passo (o app mostra esta). contaAnalista dá a mesma conta como fórmula, para os testes.
 import type { Conta } from '@/types';
 import { numero } from '@/lib/formato';
 import { FRASE_SIMPLES, HISTORIAS } from '@/conteudo/historias';
@@ -133,7 +133,7 @@ export function contaSimples(id: string, c: Conta): string[] {
     }
 }
 
-/** A conta com os números, para o modo analista. */
+/** A mesma conta como fórmula com os números (confere, nos testes, que as frases não erram a conta). */
 export function contaAnalista(c: Conta, casas = 3): string {
     const n = (v: number, k = casas) => numero(v, k);
     const p = (v: number, k = casas) => (v < 0 ? `(${numero(v, k)})` : numero(v, k));

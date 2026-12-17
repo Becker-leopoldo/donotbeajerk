@@ -10,7 +10,7 @@ import { PAGINAS_DO_MAIS } from '@/conteudo/abas';
         <h1 class="text-2xl font-semibold">Mais</h1>
         <ul class="space-y-2">
             <li v-for="p in PAGINAS_DO_MAIS" :key="p.para">
-                <RouterLink :to="p.para" class="flex min-h-16 items-center gap-3 rounded-xl border border-linha bg-cartao p-4 hover:border-texto">
+                <RouterLink :to="p.para" class="flex min-h-16 items-center gap-3 rounded-2xl border border-linha bg-cartao p-4 hover:border-texto">
                     <component :is="p.icone" class="size-6 shrink-0" aria-hidden="true" />
                     <span class="min-w-0 flex-1">
                         <span class="block font-semibold">{{ p.titulo }}</span>

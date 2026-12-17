@@ -55,7 +55,7 @@ function recomecar(): void {
 </script>
 
 <template>
-    <section aria-labelledby="titulo-quiz" class="rounded-xl border border-linha bg-cartao p-4">
+    <section aria-labelledby="titulo-quiz" class="rounded-2xl border border-linha bg-cartao p-4">
         <h2 id="titulo-quiz" tabindex="-1" class="scroll-mt-4 text-lg font-semibold outline-none">Onde você fica? Um teste de 6 perguntas</h2>
         <p class="mt-1 max-w-prose text-[15px]">
             Em cada pergunta, escolha a frase que combina mais com você. Não há resposta certa. Suas respostas não são gravadas nem enviadas: somem

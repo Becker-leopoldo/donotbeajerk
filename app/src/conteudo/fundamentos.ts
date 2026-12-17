@@ -10,7 +10,7 @@ export interface Fundamento {
     criterio: string;
     /** Chaves de ORGAOS: quem mede. */
     quemMede: string[];
-    /** Referência formal, para o modo analista. */
+    /** Referência formal, mostrada na base técnica. */
     referencia: string;
     /** Algo ainda a conferir na origem do número (fica escrito na tela até ser resolvido). */
     pendente?: string;
@@ -155,6 +155,6 @@ export const BASE_DO_METODO = {
 export const COMO_CONFERIR = [
     'Abra um número em "Temas" e toque num mandato em "De onde vem cada número": aparecem os valores de partida, com a data de cada um.',
     'Em "Fonte", no fim da mesma tela, o link leva à série oficial. Procure a mesma data: o valor tem de ser o mesmo.',
-    'Refaça a conta mostrada (no modo Analista aparece a fórmula). O resultado tem de bater com o do app.',
+    'Refaça a conta mostrada em "De onde vem esse número?", com os valores de partida que ela traz. O resultado tem de bater com o do app.',
     'Para conferir tudo de uma vez, baixe o código em "Como foi feito" e rode: ele baixa os dados oficiais e refaz todas as contas.',
 ];

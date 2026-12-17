@@ -10,12 +10,11 @@ import type { Dados } from '@/types';
 import BarrasHorizontais from './BarrasHorizontais.vue';
 import { PERFIS, type Perfil } from '@/conteudo/perfis';
 import { INDICADORES, PILARES } from '@/conteudo/textos';
-import { notasPorPerfil, resultadoDoPerfil, VARIACOES } from '@/lib/perfis';
+import { notasPorPerfil, resultadoDoPerfil } from '@/lib/perfis';
 import SeloIndicador from './SeloIndicador.vue';
 import { cenarioBase, fraseDasMudancas, ordemPorNota } from '@/lib/calculo';
 import { infoMandato, nomesDosMandatos } from '@/lib/dados';
 import { barrasDeNota } from '@/lib/vistas';
-import { leitura } from '@/lib/modo';
 
 const props = defineProps<{ dados: Dados; escolhido: string | null }>();
 const emit = defineEmits<{ escolher: [string | null]; ajustar: [Record<string, number>] }>();
@@ -114,7 +113,7 @@ function teclado(e: KeyboardEvent, i: number): void {
                 role="radio"
                 :aria-checked="escolhido === p.id"
                 :tabindex="escolhido === p.id || (!escolhido && i === 0) ? 0 : -1"
-                class="min-h-14 rounded-xl border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-texto focus-visible:ring-offset-2"
+                class="min-h-14 rounded-2xl border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-texto focus-visible:ring-offset-2"
                 :class="escolhido === p.id ? 'border-texto bg-marca text-marca-texto' : 'border-linha bg-cartao hover:border-texto'"
                 @click="escolher(p.id)"
                 @keydown="teclado($event, i)"
@@ -135,7 +134,7 @@ function teclado(e: KeyboardEvent, i: number): void {
         </p>
 
         <div>
-            <article v-if="perfil && resultado" class="mt-4 space-y-4 rounded-xl border border-linha bg-cartao p-4">
+            <article v-if="perfil && resultado" class="mt-4 space-y-4 rounded-2xl border border-linha bg-cartao p-4">
                 <h3 ref="titulo" class="font-semibold">Com as prioridades de “{{ perfil.titulo }}”</h3>
 
                 <p class="text-base leading-relaxed">
@@ -209,11 +208,6 @@ function teclado(e: KeyboardEvent, i: number): void {
                     <h4 class="font-semibold">O que esta visão valoriza e os números não medem</h4>
                     <p class="mt-1 text-[15px]">{{ perfil.foraDosDados }}</p>
                 </div>
-
-                <p v-if="leitura.modo === 'analista'" class="text-sm text-suave">
-                    Conta: notas z de cada número (com o sentido do perfil), média por tema, média ponderada pelos pesos. Robustez:
-                    {{ VARIACOES.toLocaleString('pt-BR') }} variações, cada peso multiplicado por um sorteio entre 0,5 e 1,5 (semente 2026).
-                </p>
                 <p class="border-t border-linha pt-3 text-sm text-suave">
                     Os perfis são simplificações de correntes de pensamento, escritos com o mesmo cuidado para todas. Cada pessoa pode concordar com
                     partes de vários.

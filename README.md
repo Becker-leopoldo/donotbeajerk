@@ -40,14 +40,13 @@ ordem de data, nota em palavras, "Teste você" com a conta feita no aparelho,
 passo a passo ("Como funciona?") e instalação no celular. O service worker guarda só o casco
 estático; o `dados.json` vai sempre à rede, para nunca mostrar número velho como atual.
 
-Dois modos de explicação, pela chave "Explicação: Simples | Analista" no topo:
-
-- **Simples** (padrão): cada número tem uma história com exemplo do dia a dia
-  (`app/src/conteudo/historias.ts`) e, em cada mandato, "De onde vem esse número?" conta a conta
-  em frases, com os valores de partida que o script grava em `dados.json` (`contas`). As notas
-  aparecem em palavras.
-- **Analista**: a fórmula com os números e o nome da série, a nota z, a média e o desvio-padrão,
-  todos os cenários, os sorteios e o mapa de temas.
+Uma versão só, escrita para uma criança entender (decisão do dono, 12/2026). O Início abre num
+quadro dos 10 temas × 7 mandatos, em palavras (acima / na média / abaixo da média dos 7), com um
+desenho por tema (`app/src/conteudo/icones.ts`). Cada número tem uma história com exemplo do dia a
+dia (`app/src/conteudo/historias.ts`) e "De onde vem esse número?" conta a conta em frases, com os
+valores de partida que o script grava em `dados.json` (`contas`). A parte técnica (método em
+linguagem técnica, regras exatas, os cenários de teste e os sorteios de pesos) fica em "Como foi
+feito"; os arquivos para baixar trazem todos os números.
 
 Em "Teste você", "Qual destas prioridades combina mais com você?" traz 7 perfis de eleitor
 (`app/src/conteudo/perfis.ts`), três de cada lado do centro. Cada perfil tem pesos por tema e pode

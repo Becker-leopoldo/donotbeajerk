@@ -6,7 +6,7 @@
  */
 import { computed, ref, useId } from 'vue';
 import type { Faixa } from '@/lib/formato';
-import { leitura } from '@/lib/modo';
+import IconeTema from './IconeTema.vue';
 
 export interface ItemBarra {
     chave: string;
@@ -18,6 +18,8 @@ export interface ItemBarra {
     /** Texto para leitor de tela e tabela ("mais 0,90"). */
     falado?: string;
     faixa?: Faixa;
+    /** Tema da linha, para o desenho ao lado do nome. */
+    tema?: string;
     /** Selo curto ao lado do nome ("em andamento"). */
     selo?: string;
 }
@@ -38,9 +40,8 @@ const ladosEfetivos = computed(() => props.lados ?? (props.simetrico ? { neg: 'a
 const temNeg = computed(() => props.itens.some((i) => i.valor != null && i.valor < 0));
 const temPos = computed(() => props.itens.some((i) => i.valor != null && i.valor > 0));
 
-// No Simples, uma linha só: o zero, de onde a barra parte. A linha da média, junto, fazia barra de
-// "caiu" parecer "subiu" (revisão de UX de 12/2026); ela fica no Analista.
-const mostraReferencia = computed(() => !!props.referencia && leitura.modo === 'analista');
+// Uma linha só no gráfico: o zero, de onde a barra parte. A linha da média, junto, fazia barra de
+// "caiu" parecer "subiu" (revisão de UX de 12/2026); a média aparece só na tabela.
 
 const emTabela = ref(false);
 const idTabela = useId();
@@ -66,7 +67,7 @@ const zero = computed(() => pct(0));
 
 function estiloBarra(v: number) {
     const x = pct(v);
-    return { left: `${Math.min(zero.value, x)}%`, width: `${Math.max(0.6, Math.abs(x - zero.value))}%` };
+    return { left: `${Math.min(zero.value, x)}%`, width: `${Math.max(1.5, Math.abs(x - zero.value))}%` };
 }
 
 const COR: Record<Faixa, string> = {
@@ -83,37 +84,30 @@ const COR: Record<Faixa, string> = {
         <figcaption class="sr-only">{{ titulo }}</figcaption>
         <div v-if="!emTabela" role="img" :aria-label="titulo + ': ' + itens.map((i) => `${i.rotulo} ${i.falado ?? i.texto}`).join('; ')">
             <div class="relative">
-                <div
-                    v-if="referencia && mostraReferencia"
-                    data-referencia
-                    class="pointer-events-none absolute inset-y-0 z-10 border-l border-dashed border-texto"
-                    :style="{ left: `calc(8.5rem + (100% - 8rem - 5.5rem - 1rem) * ${pct(referencia.valor) / 100})` }"
-                    aria-hidden="true"
-                ></div>
-                <div v-for="item in itens" :key="item.chave" class="grid grid-cols-[8rem_1fr_5.5rem] items-center gap-x-2 py-1.5">
-                    <div class="min-w-0 text-sm leading-tight">
+                <div v-for="item in itens" :key="item.chave" class="grid grid-cols-[8rem_1fr_5.5rem] items-center gap-x-2 py-1.5 md:grid-cols-[13rem_1fr_5.5rem]">
+                    <div class="flex min-w-0 items-center gap-1.5 text-sm leading-tight">
+                        <IconeTema v-if="item.tema" :tema="item.tema" tamanho="p" />
+                        <div class="min-w-0">
                         <div class="font-medium">{{ item.rotulo }}</div>
                         <div v-if="item.sub || item.selo" class="text-xs text-suave">
                             {{ item.sub }}<template v-if="item.selo"> · {{ item.selo }}</template>
                         </div>
+                        </div>
                     </div>
-                    <div class="relative h-6" aria-hidden="true">
-                        <div
-                            class="absolute -inset-y-1.5 border-l"
-                            :class="mostraReferencia ? '' : 'border-l-2 border-texto'"
-                            :style="{ left: `${zero}%`, borderColor: mostraReferencia ? 'var(--eixo)' : undefined }"
-                        ></div>
+                    <div class="relative h-7" aria-hidden="true">
+                        <div class="absolute -inset-y-1.5 border-l-2 border-texto" :style="{ left: `${zero}%` }"></div>
                         <div
                             v-if="item.valor != null"
-                            class="absolute inset-y-0.5 rounded-sm border border-borda-dado"
-                            :class="COR[item.faixa ?? 'acima']"
+                            data-barra
+                            class="absolute inset-y-0.5 border border-borda-dado"
+                            :class="[COR[item.faixa ?? 'acima'], item.valor < 0 ? 'rounded-l-full' : 'rounded-r-full']"
                             :style="estiloBarra(item.valor)"
                         ></div>
                     </div>
                     <div class="text-right text-sm font-medium tabular-nums" aria-hidden="true">{{ item.texto }}</div>
                 </div>
             </div>
-            <div v-if="ladosEfetivos" class="grid grid-cols-[8rem_1fr_5.5rem] gap-x-2 text-xs text-suave" data-lados aria-hidden="true">
+            <div v-if="ladosEfetivos" class="grid grid-cols-[8rem_1fr_5.5rem] gap-x-2 text-xs text-suave md:grid-cols-[13rem_1fr_5.5rem]" data-lados aria-hidden="true">
                 <span></span>
                 <div class="relative h-4">
                     <span v-if="temNeg" class="absolute top-0 whitespace-nowrap" :style="{ right: `${100 - zero}%` }">← {{ ladosEfetivos.neg }}&nbsp;</span>
@@ -121,9 +115,6 @@ const COR: Record<Faixa, string> = {
                 </div>
                 <span></span>
             </div>
-            <p v-if="mostraReferencia && referencia" class="mt-1 text-xs text-suave">
-                <span aria-hidden="true">┆</span> Linha tracejada: {{ referencia.rotulo }}
-            </p>
         </div>
         <table v-else :id="idTabela" class="w-full text-sm">
             <caption class="pb-2 text-left text-suave">{{ titulo }}</caption>

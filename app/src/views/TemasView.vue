@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** Aba Temas (camada 2): os 10 temas com o nome do que sobe quando a nota sobe. */
+import IconeTema from '@/components/painel/IconeTema.vue';
 import { ChevronRight } from '@lucide/vue';
 import { RouterLink } from 'vue-router';
 import EstadoDados from '@/components/painel/EstadoDados.vue';
@@ -7,7 +8,6 @@ import SeloIndicador from '@/components/painel/SeloIndicador.vue';
 import TermoGlossario from '@/components/painel/TermoGlossario.vue';
 import { INDICADORES, PILARES, selosDoTema } from '@/conteudo/textos';
 import { HISTORIAS_TEMA } from '@/conteudo/historias';
-import { leitura } from '@/lib/modo';
 </script>
 
 <template>
@@ -21,11 +21,12 @@ import { leitura } from '@/lib/modo';
                 </p>
             </header>
             <ul class="grid gap-3 md:grid-cols-2">
-                <li v-for="p in dados.pilares" :key="p.id" class="rounded-xl border border-linha bg-cartao">
-                    <RouterLink :to="`/temas/${p.id}`" class="flex min-h-14 items-start gap-2 p-4 hover:bg-fundo">
+                <li v-for="p in dados.pilares" :key="p.id" class="rounded-2xl border border-linha bg-cartao">
+                    <RouterLink :to="`/temas/${p.id}`" class="flex min-h-14 items-start gap-3 rounded-2xl p-4 hover:bg-fundo">
+                        <IconeTema :tema="p.id" tamanho="g" />
                         <div class="min-w-0 flex-1">
                             <h2 class="font-semibold">{{ PILARES[p.id]?.nome ?? p.pilar }}</h2>
-                            <p class="mt-0.5 text-sm">{{ leitura.modo === 'simples' ? (HISTORIAS_TEMA[p.id] ?? PILARES[p.id]?.frase) : PILARES[p.id]?.frase }}</p>
+                            <p class="mt-0.5 text-sm">{{ HISTORIAS_TEMA[p.id] ?? PILARES[p.id]?.frase }}</p>
                             <p class="mt-1 text-xs text-suave">
                                 {{ p.indicadores.length }} {{ p.indicadores.length === 1 ? 'número' : 'números' }}:
                                 {{ p.indicadores.map((i) => INDICADORES[i]?.nome ?? i).join('; ') }}

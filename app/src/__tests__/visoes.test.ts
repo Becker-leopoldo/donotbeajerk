@@ -5,7 +5,6 @@ import { CONFUSOES, CORRENTES, EIXOS, ORIGEM, CORRENTES_EM_ORDEM, ladoNaEconomia
 import { PERFIS } from '@/conteudo/perfis';
 import { DADOS } from './apoio';
 import VisoesView from '@/views/VisoesView.vue';
-import { mudarModo } from '@/lib/modo';
 
 const textoDe = (c: (typeof CORRENTES)[number]) => Object.values(c).join(' ');
 
@@ -57,21 +56,17 @@ describe('correntes', () => {
 
 describe('tela Direita e esquerda', () => {
     const global = { stubs: { RouterLink: RouterLinkStub } };
-    it('modo simples: origem, os dois eixos, o mapa e cada corrente, sem a referência acadêmica', () => {
-        mudarModo('simples');
+    it('origem, os dois eixos, o mapa e cada corrente, com os autores só no bloco recolhido do fim', () => {
         const w = mount(VisoesView, { global });
         expect(w.text()).toContain('1789');
         expect(w.findAll('[data-corrente]')).toHaveLength(CORRENTES.length);
         expect(w.find('[data-mapa-visoes]').exists()).toBe(true);
-        expect(w.text()).not.toContain('Bobbio');
-    });
-    it('modo analista: mostra os autores de referência', () => {
-        mudarModo('analista');
-        const w = mount(VisoesView, { global });
-        expect(w.text()).toContain('Bobbio');
-        expect(w.text()).toContain(CORRENTES[0]!.referencias);
-        expect(w.text()).toContain('Hooghe, Marks e Wilson');
-        mudarModo('simples');
+        const refs = w.find('[data-referencias]');
+        expect(refs.element.tagName).toBe('DETAILS');
+        expect(refs.attributes('open')).toBeUndefined();
+        expect(refs.text()).toContain('Bobbio');
+        expect(refs.text()).toContain(CORRENTES[0]!.referencias);
+        expect(refs.text()).toContain('Hooghe, Marks e Wilson');
     });
     it('corrente sem perfil pronto diz por quê; o link "Ir direto" não é âncora de rota', () => {
         const w = mount(VisoesView, { global });

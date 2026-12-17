@@ -1,6 +1,6 @@
 // "Direita e esquerda": o que as palavras querem dizer, com as nuances. Mesmo cuidado para todas as
 // correntes: o que defende, um exemplo de medida típica, uma crítica comum que recebe das outras e,
-// no modo analista, os autores de referência. Sem partidos, sem políticos de hoje, sem cor por lado.
+// O texto técnico (autores de referência) aparece num bloco recolhido no fim da aba. Sem partidos, sem políticos de hoje, sem cor por lado.
 // Posições no mapa são aproximadas: dentro de cada corrente há muita variação.
 
 export interface Corrente {
@@ -12,7 +12,7 @@ export interface Corrente {
     costumes: string;
     exemplo: string;
     critica: string;
-    /** Autores e marcos (modo analista). */
+    /** Autores e marcos (bloco recolhido do fim da aba). */
     referencias: string;
     /** Posição aproximada: economia de −1 (mais Estado) a +1 (mais mercado); costumes de −1 (mais mudança) a +1 (mais tradição). */
     x: number;

@@ -8,9 +8,8 @@ import { RouterLink } from 'vue-router';
 import MapaVisoes from '@/components/painel/MapaVisoes.vue';
 import QuizVisoes from '@/components/painel/QuizVisoes.vue';
 import UpIrPara from '@/components/up/UpIrPara.vue';
-import { CONFUSOES, CORRENTES_EM_ORDEM, EIXOS, ORIGEM, ladoNaEconomia } from '@/conteudo/visoes';
+import { CONFUSOES, CORRENTES, CORRENTES_EM_ORDEM, EIXOS, ORIGEM, ladoNaEconomia } from '@/conteudo/visoes';
 import { PERFIS } from '@/conteudo/perfis';
-import { leitura } from '@/lib/modo';
 
 const tituloPerfil = (id?: string) => PERFIS.find((p) => p.id === id)?.titulo;
 const costumes = (y: number) => (y > 0.2 ? 'mais perto da tradição' : y < -0.2 ? 'mais perto da mudança' : 'no meio');
@@ -29,20 +28,20 @@ const costumes = (y: number) => (y > 0.2 ? 'mais perto da tradição' : y < -0.2
 
         <section aria-labelledby="t-origem">
             <h2 id="t-origem" class="text-lg font-semibold">De onde vêm as palavras</h2>
-            <p class="mt-1">{{ leitura.modo === 'simples' ? ORIGEM.simples : ORIGEM.analista }}</p>
+            <p class="mt-1">{{ ORIGEM.simples }}</p>
         </section>
 
         <section aria-labelledby="t-eixos">
             <h2 id="t-eixos" class="text-lg font-semibold">Não é uma linha só: são dois eixos</h2>
             <div class="mt-2 grid gap-3 lg:grid-cols-3">
-                <div v-for="e in leitura.modo === 'simples' ? EIXOS.simples : EIXOS.analista" :key="e.titulo" class="rounded-xl border border-linha bg-cartao p-4">
+                <div v-for="e in EIXOS.simples" :key="e.titulo" class="rounded-2xl border border-linha bg-cartao p-4">
                     <h3 class="font-semibold">{{ e.titulo }}</h3>
                     <p class="mt-1">{{ e.texto }}</p>
                 </div>
             </div>
         </section>
 
-        <section aria-labelledby="t-mapa" class="rounded-xl border border-linha bg-cartao p-4">
+        <section aria-labelledby="t-mapa" class="rounded-2xl border border-linha bg-cartao p-4">
             <h2 id="t-mapa" class="text-lg font-semibold">O mapa das correntes</h2>
             <MapaVisoes class="mt-2" />
         </section>
@@ -55,7 +54,7 @@ const costumes = (y: number) => (y > 0.2 ? 'mais perto da tradição' : y < -0.2
             </p>
             <ul class="mt-3 space-y-2">
                 <li v-for="(c, i) in CORRENTES_EM_ORDEM" :key="c.id" data-corrente>
-                    <details class="group rounded-xl border border-linha bg-cartao">
+                    <details class="group rounded-2xl border border-linha bg-cartao">
                         <summary class="flex min-h-11 cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
                             <ChevronRight class="mt-1 size-4 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
                             <span>
@@ -72,7 +71,6 @@ const costumes = (y: number) => (y > 0.2 ? 'mais perto da tradição' : y < -0.2
                                 <div><dt class="inline font-medium">Nos costumes: </dt><dd class="inline">{{ c.costumes }}</dd></div>
                                 <div><dt class="inline font-medium">Exemplo de medida: </dt><dd class="inline">{{ c.exemplo }}</dd></div>
                                 <div><dt class="inline font-medium">Crítica comum: </dt><dd class="inline">{{ c.critica }}</dd></div>
-                                <div v-if="leitura.modo === 'analista'"><dt class="inline font-medium">Referências: </dt><dd class="inline">{{ c.referencias }}</dd></div>
                             </dl>
                             <RouterLink
                                 v-if="c.perfil"
@@ -94,10 +92,29 @@ const costumes = (y: number) => (y > 0.2 ? 'mais perto da tradição' : y < -0.2
         <section aria-labelledby="t-confusoes">
             <h2 id="t-confusoes" class="text-lg font-semibold">Por que tanta gente se confunde</h2>
             <ul class="mt-2 list-disc space-y-2 pl-5">
-                <li v-for="t in leitura.modo === 'simples' ? CONFUSOES.simples : CONFUSOES.analista" :key="t">{{ t }}</li>
+                <li v-for="t in CONFUSOES.simples" :key="t">{{ t }}</li>
             </ul>
         </section>
 
         <QuizVisoes />
+
+        <details class="group rounded-2xl border border-linha bg-cartao" data-referencias>
+            <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 p-4 font-semibold">
+                <span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+                De onde vêm estas explicações (autores e estudos)
+            </summary>
+            <div class="space-y-3 border-t border-linha p-4 text-[15px]">
+                <p>{{ ORIGEM.analista }}</p>
+                <p v-for="e in EIXOS.analista" :key="e.titulo"><span class="font-semibold">{{ e.titulo }}.</span> {{ e.texto }}</p>
+                <ul class="list-disc space-y-1 pl-5">
+                    <li v-for="t in CONFUSOES.analista" :key="t">{{ t }}</li>
+                </ul>
+                <dl class="space-y-1">
+                    <div v-for="c in CORRENTES" :key="c.id">
+                        <dt class="inline font-semibold">{{ c.nome }}: </dt><dd class="inline">{{ c.referencias }}</dd>
+                    </div>
+                </dl>
+            </div>
+        </details>
     </article>
 </template>

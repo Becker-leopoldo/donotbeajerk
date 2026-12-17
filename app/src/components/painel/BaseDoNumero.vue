@@ -1,19 +1,18 @@
 <script setup lang="ts">
 /**
  * "Por que este número está aqui": por que entra, por que subir ou cair conta a favor (e quem define)
- * e quem mede. No analista, também a referência formal. O que falta conferir na origem fica escrito.
+ * e quem mede, com a referência formal. O que falta conferir na origem fica escrito.
  */
 import { ChevronRight } from '@lucide/vue';
 import { computed } from 'vue';
 import { FUNDAMENTOS, ORGAOS } from '@/conteudo/fundamentos';
-import { leitura } from '@/lib/modo';
 
 const props = defineProps<{ id: string }>();
 const f = computed(() => FUNDAMENTOS[props.id]);
 </script>
 
 <template>
-    <section v-if="f" class="rounded-xl border border-linha bg-cartao p-4" aria-labelledby="titulo-base">
+    <section v-if="f" class="rounded-2xl border border-linha bg-cartao p-4" aria-labelledby="titulo-base">
         <h2 id="titulo-base" class="font-semibold">Por que este número está aqui</h2>
         <p v-if="f.pendente" role="note" class="mt-2 border-l-4 border-laranja-2 pl-3 text-[15px]">
             <span class="font-semibold">Ainda a conferir.</span> {{ f.pendente }}
@@ -45,7 +44,7 @@ const f = computed(() => FUNDAMENTOS[props.id]);
                         </ul>
                     </dd>
                 </div>
-                <div v-if="leitura.modo === 'analista'">
+                <div>
                     <dt class="font-medium">Referência</dt>
                     <dd class="text-sm">{{ f.referencia }}</dd>
                 </div>

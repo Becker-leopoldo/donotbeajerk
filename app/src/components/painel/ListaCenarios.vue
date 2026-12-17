@@ -31,7 +31,7 @@ const grupos = computed(() => {
 
 <template>
     <div class="space-y-4">
-        <section v-for="g in grupos" :key="g.id" class="rounded-xl border border-linha bg-cartao p-4" :aria-labelledby="`grupo-${g.id}`">
+        <section v-for="g in grupos" :key="g.id" class="rounded-2xl border border-linha bg-cartao p-4" :aria-labelledby="`grupo-${g.id}`">
             <h3 :id="`grupo-${g.id}`" class="font-semibold">{{ g.titulo }}</h3>
             <p class="text-sm text-suave">{{ g.itens.length }} {{ g.itens.length === 1 ? 'teste' : 'testes' }}; a ordem muda em {{ g.mudam }}.</p>
             <p v-if="g.aviso" class="mt-2 border-l-2 border-texto pl-3 text-sm">{{ g.aviso }}</p>

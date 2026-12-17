@@ -29,6 +29,11 @@
     --color-laranja-2: var(--laranja-2);
     --color-perto: var(--perto);
     --color-sobre-forte: var(--sobre-forte);
+    --color-tema-menta: var(--tema-menta);
+    --color-tema-creme: var(--tema-creme);
+    --color-tema-rosa: var(--tema-rosa);
+    --color-tema-lilas: var(--tema-lilas);
+    --color-tema-areia: var(--tema-areia);
 }
 
 :root {
@@ -55,6 +60,12 @@
     --perto: #e5e5e5;
     --sobre-forte: #ffffff; /* texto sobre azul-2 (6,2:1) e laranja-2 (4,8:1) */
     --linha-dado: #1b64be;
+    /* fundo das bolinhas dos temas (só enfeite; nunca dizem acima ou abaixo) */
+    --tema-menta: #d9f2e8;
+    --tema-creme: #fbf0c4;
+    --tema-rosa: #fbe1ec;
+    --tema-lilas: #e9e1fb;
+    --tema-areia: #efe6d8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -80,6 +91,11 @@
         --perto: #333333;
         --sobre-forte: #0a0a0a;
         --linha-dado: #519ced;
+        --tema-menta: #1f3a31;
+        --tema-creme: #3a3319;
+        --tema-rosa: #3d2330;
+        --tema-lilas: #2c2542;
+        --tema-areia: #352e24;
     }
 }
 

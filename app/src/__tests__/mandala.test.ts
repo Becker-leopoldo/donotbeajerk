@@ -14,6 +14,12 @@ describe('mandala dos temas', () => {
         expect(w.find('[data-comparado]').exists()).toBe(false);
     });
 
+    it('todo tema tem nome escrito em volta da mandala, nunca o código interno (defeito: aparecia "seguranca")', () => {
+        const w = mount(MandalaTemas, { props: { dados: DADOS, nome: 'Temer', valores: valores('Temer') } });
+        const nomes = w.findAll('svg text').map((t) => t.text());
+        for (const p of DADOS.pilares) expect(nomes, p.id).not.toContain(p.id);
+    });
+
     it('descreve cada tema em palavras para o leitor de tela', () => {
         const w = mount(MandalaTemas, { props: { dados: DADOS, nome: 'Temer', valores: valores('Temer') } });
         const rotulo = w.find('[role="img"]').attributes('aria-label')!;

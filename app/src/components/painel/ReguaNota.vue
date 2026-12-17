@@ -1,7 +1,6 @@
 <script setup lang="ts">
 /** Régua da nota: zero no meio ("média do período") e as cinco zonas com os cortes declarados. */
 import { CORTES } from '@/lib/formato';
-import { leitura } from '@/lib/modo';
 
 const zonas = [
     { de: -2, ate: -CORTES.bem, rotulo: 'bem abaixo', cor: 'bg-laranja-2' },
@@ -35,7 +34,7 @@ const pos = (v: number) => ((v + 2) / 4) * 100;
         </div>
         <figcaption class="text-sm text-suave">
             Azul: acima da média; laranja: abaixo; cinza: perto. Nota acima de zero quer dizer "acima da média deste período, pelo critério de cada número", não "bom". Abaixo de zero quer dizer
-            "abaixo da média deste período", não "ruim".<template v-if="leitura.modo === 'analista'"> Os cortes (0,25 e 0,75) também são uma escolha.</template>
+            "abaixo da média deste período", não "ruim".
         </figcaption>
     </figure>
 </template>

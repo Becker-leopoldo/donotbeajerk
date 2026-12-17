@@ -27,6 +27,7 @@ const CURTO: Record<string, string[]> = {
     corrupcao: ['Corrupção'],
     saude_educacao: ['Saúde e', 'educação'],
     poder_compra: ['Salário', 'mínimo'],
+    seguranca: ['Homicídios'],
 };
 
 // Na mandala a distância do centro já diz o quanto; a cor do ponto diz só o lado (tons fortes,
